@@ -1948,10 +1948,10 @@ function MainApp() {
   // 화면을 다 그린 뒤 주소의 아이 번호를 지우고, 오래된 맡김 정보도 정리
   useEffect(() => { clearAbaLinkFromUrl(); clearBipHandoff(true); }, []);
 
-  // 통합본에서 넘어온 아이: 원장님 계정일 때만 연결 (선생님 계정에서는 무시)
+  // 통합본에서 넘어온 아이: 로그인한 사람의 케이스에서 찾아 열거나, 없으면 새 케이스 화면을 띄운다
+  //   2026-12: 원장님이 BIP를 켜 준 선생님도 통합본에서 열면 연결되게 (원장님 전용 조건 뺌, 가정 자료와 같게)
   useEffect(() => {
     if (!abaLink || !loaded || !authUser?.id || loadError) return;
-    if (authUser.role !== "admin") { clearBipHandoff(false); setAbaLink(null); return; }
     const mine = cases.filter((c) => (c._ownerId || authUser.id) === authUser.id);
     const found = mine.find((c) => String(c.abaChildId || "") === abaLink.cid);
     if (found) {
@@ -2631,7 +2631,7 @@ function CaseDetail({ c, isAdmin, readOnly = false, initialSection = null, initi
           🎯 목표행동: <b>{c.target || "미설정"}</b>
         </div>
         {isAdmin && c.owner && <div style={{ fontSize: 11, color: MUTE, marginTop: 8 }}>담당 {c.owner} · 등록 {c.createdAt}</div>}
-        {isAdmin && c.abaChildId && <div style={{ fontSize: 11, color: "#4A6A9E", marginTop: 4 }}>🔗 통합본 아동 기록과 연결됨</div>}
+        {c.abaChildId && <div style={{ fontSize: 11, color: "#4A6A9E", marginTop: 4 }}>🔗 통합본 아동 기록과 연결됨</div>}
       </div>
 
       {editInfo && !readOnly && (
@@ -7730,9 +7730,9 @@ function LinkCopyRow({ url, title }) {
   );
 }
 
-// ★ 통합본 연결 (원장님 계정만)
+// ★ 통합본 연결 (원장님·BIP를 켜 준 선생님, 2026-12)
 //  통합본 '이 아이 자료' 줄의 BIP 버튼 → 주소에 아이 번호(?aba_child=), 이름·생년월일은 같은 사이트 저장칸에 잠깐 맡겨 둠.
-//  BIP는 그 번호로 원장님 케이스를 찾아 열고, 없으면 이름·생년월일이 채워진 새 케이스 화면을 띄운다.
+//  BIP는 그 번호로 로그인한 사람의 케이스를 찾아 열고, 없으면 이름·생년월일이 채워진 새 케이스 화면을 띄운다.
 const BIP_HANDOFF_KEY = "aba-bip-handoff";
 function readAbaLink() {
   try {
