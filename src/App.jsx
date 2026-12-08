@@ -1054,9 +1054,16 @@ function crisisSafetyFor(setting, flags) {
         : "자해·공격·던지기가 새로 나타나면 당일 원장에게 보고하고 안전 수칙과 대응을 함께 다시 정한다."];
     crisis = crisis.map((t) => t.replace("자해가 있으면 아래 안전 수칙의 '자해가 있을 때' 방법으로 보호한다.", "자해가 있으면 몸을 붙잡지 않는 범위에서 쿠션·매트를 대어 머리와 몸을 보호한다."));
   }
+  // 자기 몸에만 하면 자해 문장만, 남·물건에만 하면 공격 문장만 (원장 승인 2026-12-08)
+  if (f.harmful && f.sib !== undefined && f.aggr !== undefined && !(f.sib && f.aggr)) {
+    safety = safety.filter((t) => f.sib ? !/^공격·던지기가 있을 때:/.test(t) : !/^자해가 있을 때:/.test(t));
+    crisis = crisis.map((t) => f.sib
+      ? t.replace(/공격·던지기가 있으면 (아동|학생)과 거리를 확보하며, 자해가 있으면/, "자해가 있으면").replace(/ 자해와 공격이 함께 있으면[^.]*\./, "")
+      : t.replace(/, 자해가 있으면 [^.]*보호한다\./, (m) => "한다.").replace("거리를 확보하며한다.", "거리를 확보한다.").replace(/ 자해와 공격이 함께 있으면[^.]*\./, ""));
+  }
   if (!f.elope) return { crisis, safety };
   // 이탈 아이에게는 '거리 확보'가 놓치는 쪽으로 읽히지 않게 덧붙인다
-  crisis = crisis.map((t) => t.replace(/거리를 확보하며,/, "거리를 확보하되 뛰쳐나갈 수 있는 경우에는 시야에서 놓치지 않으며,"));
+  crisis = crisis.map((t) => t.replace(/거리를 확보하며,/, "거리를 확보하되 뛰쳐나갈 수 있는 경우에는 시야에서 놓치지 않으며,").replace(/거리를 확보한다\./, "거리를 확보하되 뛰쳐나갈 수 있는 경우에는 시야에서 놓치지 않는다."));
   const el = (school ? ELOPE_SAFETY.school : ELOPE_SAFETY.center) + (f.attn ? " " + ELOPE_SAFETY.attn : "")
     + (f.esc ? " " + (f.attn ? ELOPE_SAFETY.escAfterAttn : ELOPE_SAFETY.esc) + (f.harmful && !f.noExt ? " 과제를 이어 가게 하는 방식도 5번과 같이 " + (school ? "PBS 자문위원" : "원장") + "과 정한 대로 한다." : "") : "")
     // 112 신고 문장 바로 뒤에 '다만'이 붙어 신고를 미루라는 뜻으로 읽히지 않게, 앞에 '데려온 뒤' 문장이 없으면 따로 쓴다 (2026-12-01)
@@ -1114,7 +1121,7 @@ const PARENT_BIP = {
       "무엇을 얼마나 하는지 그림이나 순서표로 보여 주시는 편이 좋습니다. 끝이 보이면(\"먼저 이거, 그다음 이거\") 아이가 훨씬 잘 견딥니다.",
     ],
     teach: [
-      "\"쉬고 싶어요\", \"도와주세요\"를 말이나 카드로 표현하도록 가르치시면 됩니다. 벗어나려는 행동 대신 쉬거나 도움을 청하는 방법을 알려 주시면 됩니다.",
+      "\"쉬고 싶어요\", \"도와주세요\"를 말이나 카드로 표현하도록 가르치시면, 벗어나려는 행동 대신 쉬거나 도움을 청하는 방법을 배우게 됩니다.",
       "아이가 이렇게 표현하면 바로 짧게 쉬게 하거나 도와주시면 되는데, 그래야 \"이렇게 말하면 되는구나\"를 배웁니다.",
       "쉬고 싶다고 알리는 것이 자리 잡으면 참는 것도 함께 가르치시는 것이 적절합니다. \"이거 하나만 더 하고 쉬자\"처럼 아주 조금씩 늘려 가시면 됩니다.",
     ],
@@ -1177,7 +1184,7 @@ const PARENT_BIP = {
       "조용하고 편안한 공간에서 쉬거나 심호흡으로 진정하는 방법을 알려 주시는 편이 좋으나, 아픈 것 자체는 병원에서 다루어야 합니다.",
     ],
     respond: [
-      "이 행동을 혼내거나 벌주지 않는 것이 중요합니다. 아파서 하는 행동일 수 있으므로, 먼저 안전을 살피고 불편한 원인을 찾아보시면 됩니다.",
+      "아파서 하는 행동일 수 있으므로, 혼내기보다 먼저 안전을 살피고 불편한 원인을 찾아보시면 됩니다.",
       "몸이 나아진 뒤에도 행동이 남으면 센터와 다시 상의하시면 됩니다.",
     ],
   },
@@ -1236,7 +1243,7 @@ function parentBipFor(func, setting, secondaryFuncs = [], flags = null) {
         ? "이 행동이 아닌 " + (fl.teen ? "짜증 내기" : "칭얼대기") + "처럼 가벼운 다른 행동이 나왔을 때 " + t.replace("문제행동이 나왔다고 과제를 거두시면", "과제를 거두시면")
         : t.replace("해야 할 일을 하던 중에 이런 행동이 나오면", "해야 할 일을 하던 중에 이 행동이 아닌 " + (fl.teen ? "짜증 내기" : "칭얼대기") + "처럼 가벼운 다른 행동이 나오면"))
       : t.startsWith("위험하지 않은 문제행동에는") ? t.replace("위험하지 않은 문제행동에는", "이 행동이 아닌, " + (fl.teen ? "짜증 내기" : "칭얼대기") + "처럼 가벼운 다른 행동에는")
-      : /잠시 더 심해질 수 있으나/.test(t) ? t.replace("그동안 통하던 방법이 더 이상 통하지 않으면 처음에는 문제행동이", "반응을 줄인 가벼운 다른 행동은 처음에는").replace("이렇게 바꾸면 처음에는 문제행동이", "가벼운 다른 행동은 이렇게 바꾸면 처음에는") + " 다만 다칠 만큼 심해지면 아래 안전 방법을 먼저 따르시면 됩니다."
+      : /잠시 더 심해질 수 있으나/.test(t) ? t.replace("그동안 통하던 방법이 더 이상 통하지 않으면 처음에는 문제행동이", "반응을 줄인 가벼운 다른 행동은 처음에는").replace("이렇게 바꾸면 처음에는 문제행동이", "이렇게 바꾸면 가벼운 행동은 처음에") + " 다만 다칠 만큼 심해지면 아래 안전 방법을 먼저 따르시면 됩니다."
       : t) };
   }
   // 감각 + 뛰쳐나가기: '소리나 느낌' 예시는 맞지 않으므로 뺀다 (2026-12-06)
@@ -1347,7 +1354,12 @@ function parentSafetyFor(setting, flags) {
   const base2 = flags && flags.teen ? base.map((t) => t.startsWith("때리거나 던지는") ? t + " 아이 체격이 부모님보다 커서 다가가기 어렵다면 위험한 물건을 치우고 거리를 둔 채 지켜보시며, 가족이 위험하면 바로 112에 신고하시면 됩니다." : t) : base;
   // 2026-12-02 소아과 관점 검토: 통증 신호가 있는 아이는 급한 질환 신호를 놓치지 않게
   const base3 = flags && (flags.painFirst || flags.noExt) ? base2.map((t, i) => i === 0 ? t + " 행동이 갑자기 심해지면서 열이나 구토가 있거나, 특정 부위를 못 만지게 하거나, 걷지 않으려 하면 센터에 알리기보다 먼저 당일 병원(밤·주말에는 응급실)에 가시면 됩니다. 다만 머리를 세게 부딪친 뒤 토하거나 처지면 병원에 가기보다 바로 119에 연락하시면 됩니다." : t) : base2;
-  const list = flags && flags.elope ? [...base3, flags.teen ? ELOPE_SAFETY.parentTeen : ELOPE_SAFETY.parent] : base3;
+  // 자기 몸에만 하면 자해 문장만, 남·물건에만 하면 때리기 문장만 (원장 승인 2026-12-08)
+  const one = flags && flags.harmful && flags.sib !== undefined && flags.aggr !== undefined && !(flags.sib && flags.aggr);
+  const base4 = !one ? base3 : base3
+    .filter((t) => flags.sib ? !t.startsWith("때리거나 던지는") : !t.startsWith("자해 행동이 나오는 동안에는"))
+    .map((t) => flags.sib ? t : ((u) => { const B = " 혼자 대응하기 어려우면 집에 있는 다른 어른을 먼저 부르시고, 형제자매가 있으면 다른 방으로 보내시면 됩니다."; return u.includes(" 아이 체격이") ? u.replace(" 아이 체격이", B + " 아이 체격이") : u.startsWith("때리거나 던지는") ? u + B : u; })(t.replace(/ 자해와 때리기가 함께 나오면[^.]*\./, "")).replace(" 다만 머리를 세게 부딪친 뒤 토하거나 처지면 병원에 가기보다 바로 119에 연락하시면 됩니다.", ""));
+  const list = flags && flags.elope ? [...base4, flags.teen ? ELOPE_SAFETY.parentTeen : ELOPE_SAFETY.parent] : base4;
   return (setting === "school" || setting === "pbs") ? list.map(toSchoolParentText) : list;
 }
 
@@ -1663,7 +1675,110 @@ function stripHarmClause(t) {
     .replace(/에서 하며, 자해 행동에는 원장 확인 후 적용한다\./, "에서 한다.") // 감각 소거 줄: ※ 문장과 겹침
     .trim();
 }
-const HARM_RE = /(때리|때림|꼬집|깨물|물기|물어|물음|박기|박음|박아|긁|던지|던짐|발로 차|차기|밀치|할퀴|자해|공격|머리카락|뜯|부수|부숨|부서|부러뜨|깨뜨|깨부|찢|파괴|엎)/; // 물건 부수기·엎기도 공격으로 봄
+const HARM_RE = /(때리|때림|꼬집|깨물|물기|물어|물음|박기|박음|박아|긁|던지|던짐|발로 차|차기|밀치|할퀴|자해|공격|머리카락|뜯|부수|부숨|부서|부러뜨|깨뜨|깨부|찢|파괴|엎|때려|때렸|때린|팼|폭행|구타|깨묾|깨뭄|깨문|할큄|할퀸|할켜|할켰|밀침|밀쳐|밀쳤|떠밀|들이받|박치기|머리채|헤드\s*뱅|걷어차|걷어참|걷어찼|주먹질|발길질|손찌검|타해|던진|던져|던졌|(^|\s|을|를)(문다|무는)|(머리|얼굴|뺨|뒤통수)\s*(을|를)?\s*(치기|쳐(?!다)|쳤|침(?=$|[^가-힣]))|(머리|이마|얼굴|몸)\S*\s*([가-힣]+에\s*)?([가-힣]+\s+)?찧|멱살|발로\s*찼)/; // 물건 부수기·엎기도 공격으로 봄. 줄여 쓴 말(밀침·깨묾 등)도 알아봄 (원장 승인 2026-12-08)
+// 자기 몸에 하는 행동(자해)과 남·물건에 하는 행동(공격)을 나눈다. 둘 다 안 보이거나 둘 다 보이면 둘 다로 본다 (원장 승인 2026-12-08)
+const HURT_V = "(때리|때림|때린|때려|때렸|때릴|치고|친다|쳐서|쳤|깨물|깨묾|깨문|물어|물고|물기|물음|무는|물었|문다|물려|긁|할퀴|할큄|할퀸|꼬집|뜯|찧|부딪|박기|박음|박는|박아|박고|박거나|박았|찌르|찌름|찌른|찔러|찔렀|차고|찬다|차기|차서|찼|발길질|주먹질|밀어|밀고|밀치|밀침|밀었|민다|잡아당|당기|뽑|들이받|휘두|조르|조름|졸라|던지|던짐|던진|던져|던졌|부수|부숴|부쉈|부순|패요|패는|팼|팸|깨뭄|할켜|할켰|갈겨|갈김|쳐요|쳐(?!다)|후비|후빔|후벼|떼서|떼어|비빔|비벼|누름|누르|씹어|씹음|꺾|빰|빨아|날림|날려|침(?=$|[^가-힣])|참(?=$|[^가-힣]))";
+const BODY = "(몸|머리|얼굴|손|손등|손가락|손목|팔|팔뚝|다리|뺨|귀|이마|배|허벅지|입술|눈|피부|목|가슴|어깨|무릎|볼|코|엉덩이|발|혀|입안|볼살|대가리|머리털|눈썹|속눈썹|팔목|손날|손바닥|엄지|눈알)";
+// 자기 몸에 하는 행동(자해) 단서: 행동 말까지 한 덩어리로 찾는다
+const SIB_SPANS = [
+  /자해\S*/g,
+  // '자기 (오른쪽) 머리를 때림'처럼 자기 바로 뒤에 몸 부위가 올 때만 ('자기 차례가 아니면 팔을…'은 아님)
+  new RegExp("(^|[^가-힣])(자기|자신|스스로)(의)?\\s*((오른쪽|왼쪽|양쪽|한쪽|두|옆|위|아래|앞|뒤|" + BODY.slice(1, -1) + ")\\s+)*" + BODY + "(을|를|도|에)?\\s*(\\S+\\s+)?\\S*" + HURT_V + "\\S*", "g"),
+  /머리\s*(를)?\s*([가-힣]+(에|에다)\s*)?([가-힣]+\s+)?\S*(박|부딪|찧)\S*/g, // '머리로 ○○를 박음'(박치기)은 자해로 보지 않음
+  /([가-힣]+에\s*)?몸\s*(을|를)\s*(\S+\s+)?\S*던\S*/g, // 바닥에 몸을 (내)던짐
+  /((머리|이마)로\s*(벽|바닥|책상|문|창문|유리)\S*|(벽|바닥|책상|문|창문|유리)(을|를)\s*(머리|이마)로)\s*\S*(박|찧|부딪|들이받)\S*/g, // 머리로 벽을 박음
+  /(벽|바닥|책상|문|창문|유리)에\s*(머리|이마)\S*\s*(\S*(박|부딪|찧)\S*)?/g,
+  /(손등|손가락|손목|손|팔|팔뚝|주먹)\s*(을|를)?\s*입에\s*넣\S*(\s*(깨물|깨묾|물)\S*)?/g,
+  /(손등|손가락|손목|입술|팔뚝)\s*(을|를)?\s*(깨물|깨묾|물|뜯|긁)\S*/g,
+  /(손톱|피부|입술)\s*(을|를)?\s*(뜯|물|긁)\S*/g,
+  /눈\s*(을)?\s*찌\S*/g,
+];
+// 위 목록 다음에 보는 일반 단서: 몸 부위 + 다치게 하는 말 (예: 얼굴을 때림). 앞말로 자기 몸인지 확인한다
+const SIB_GENERIC = () => new RegExp("(^|[^가-힣])(" + BODY.slice(1, -1) + "|종아리|정강이|뒤통수|턱|발목|딱지|상처|머리카락)(?=을|를|도|\\s|$)(을|를|도)?\\s*(\\S+\\s+){0,3}?\\S*" + HURT_V + "\\S*", "g");
+// 남·물건을 '~를/~에게' 다치게 함 (몸 부위·자기 말이 아닌 낱말). 자해 체크인데 이런 글이 보이면 둘 다로 둔다
+const OTHER_OBJ = () => new RegExp("([가-힣A-Za-z0-9]+)(을|를|에게|한테|께)\\s*(\\S+\\s+){0,2}?\\S*" + HURT_V, "g");
+const SIB_SELF_WORD = new RegExp("(^|[^가-힣])(자기|자신|스스로|본인)(\\s*자신)?\\s*(을|를|도)?\\s*(\\S+\\s+)?\\S*" + HURT_V + "\\S*", "g"); // 자기를 때림, 스스로 때림
+const OTHER_BODY_RE = () => new RegExp("(^|[^가-힣])[가-힣]*" + PERSON + "(들)?(의)?\\s*" + BODY + "(?![가-힣]*\\s*(으로|로)\\s)", "");
+const SIB_EN = /(self[- ]?injur|head ?bang|hand ?bit|(^|[^a-z])SIB([^a-z]|$))/i;
+// FAST 앞장의 행동 종류 체크 이름 (나누기 판단에서 글로는 보지 않음)
+const BEH_BOX_RE = /(공격성|자해행동|상동행동|파괴행동|기타)\s*\([A-Za-z -]+\)/g;
+// 남·물건에 하는 행동(공격) 단서. 단어 앞이 한글이면 다른 말의 일부로 본다(예: 인형). '아이·아동·학생 + 몸 부위'는 자기 아이를 부르는 말일 수 있어 쓰지 않는다
+const PERSON = "(친구|또래|동생|형|형아|누나|언니|오빠|아이|아기|사람|학생|아동|선생님|쌤|교사|치료사|실무사|실무원|원장|담임|엄마|아빠|부모님?|할머니|할아버지|삼촌|이모|고모|짝꿍|어른|상대방?|타인)";
+const AGGR_SPANS = [
+  /(공격|타해|주먹을\s*날|구겨|폭력|폭행|구타|손찌검|꿀밤|헤딩|뚜까|두들겨|넘어뜨|망가뜨|깨요|깸|깼|깨짐|깨져|갈겨|갈김|던지|던짐|던진|던져|던졌|부수|부숨|부서|부숴|부쉈|부순|부러뜨|깨뜨|깨부|찢|파괴|뒤엎|엎(?!드)|발로|발길질|주먹질|밀치|밀침|휘두)\S*/g,
+  /침\s*(을\s*)?뱉\S*/g,
+  /(박치기|머리채|들이받)\S*/g,
+  // 물건을 밀어 떨어뜨리거나 차기 (예: 교재를 밀어 떨어뜨림)
+  /[가-힣]+(을|를)\s+(밀어|밀고|밀쳐|차고|차서|찬다|떨어뜨)\S*(\s+떨어뜨\S*)?/g,
+  new RegExp("(^|[^가-힣])" + PERSON + "(들)?(을|를|에게|한테|도)(\\s+\\S+){0,3}?\\s*\\S*" + HURT_V + "\\S*", "g"),
+  new RegExp("(^|[^가-힣])(?!아이|아동|학생)" + PERSON + "(들)?(의)?\\s+(" + BODY.slice(1, -1) + "|머리카락)?\\S*(\\s+\\S+){0,2}?\\s*\\S*" + HURT_V + "\\S*", "g"),
+];
+// 치다·밀다·차다·밟다처럼 놀이에도 쓰는 말은 사람이나 몸 부위를 향할 때만 자해·공격으로 본다 (예: 친구를 침, 머리를 쳐요 / 박수를 침·그네를 밀어는 아님)
+const HARM_V_END = "(?=$|[^가-힣])";
+const HARM_OBJ_RE = new RegExp("(^|[^가-힣])(" + PERSON.slice(1, -1) + "|" + BODY.slice(1, -1) + "|머리카락)(들)?(을|를|에게|한테|도)?\\s+([가-힣]+\\s+)?(세게\\s*|툭\\s*|쿵쿵\\s*)?(쳤|쳐(?!다)|침(?!\\s*(묻|흘|뱉|닦|이|을|범|착|묵|대))" + HARM_V_END + "|치기|치고|친다|밀었|민다|밀쳐|찬다|찼다|찼어|조르|조름|졸라|박았|박는|박고|부딪|묾|물려|꺾)");
+// 묻기·찌르기는 사람을 향하거나(친구를 물었다) 눈을 찌를 때만 (질문을 물었다·찰흙 찌르기는 아님)
+const HARM_PERSON_RE = new RegExp("(^|[^가-힣])" + PERSON + "(들)?((을|를)\\s*([가-힣]+\\s+)?|\\s+(" + BODY.slice(1, -1) + "|머리카락|옷|정강이|종아리)(을|를|도)?\\s*|\\s+)(물었|찌르|찌름|찔러|찔렀|밟|밀어(?!\\s*주)|밀기|밀고|밀쳐|꺾|넘어뜨|잡아당(?!기며|기면서|겨\\s*가|기고\\s*가)|발로\\s*(참|찼)|참" + HARM_V_END + ")|(^|[^가-힣])(눈|눈알)\\s*(을|를)?\\s*(찌르|찌름|찔러|찔렀|누르|누름)");
+const harmText = (t) => HARM_RE.test(t) || HARM_OBJ_RE.test(t) || HARM_PERSON_RE.test(t);
+const OTHERS_BODY = new RegExp("(^|[^가-힣])" + PERSON + "(들)?(의)?[ \\t]*$");
+// 자해 단서 바로 앞 낱말이 이름·사람·물건처럼 보이면(예: 할머니 손등, 인형 머리, 엄마 얼굴에 머리를) 자기 몸으로 확정하지 않는다
+const SELF_PREV_OK = /^(왼쪽|오른쪽|양쪽|한쪽|두|양|자기|자신|스스로|혼자|계속|자꾸|세게|쿵쿵|심하게|가끔|자주|또|다시)$|(은|는|이|가|면|고|서|며|도|로|에|에서|때|중|게|면서|다가|해도)$/;
+const OTHER_BEFORE = new RegExp("(^|[^가-힣])[가-힣]*" + PERSON + "(들)?(을|를|에게|한테|의|\\s+" + BODY + "(을|를|에|의))|[가-힣]{2,}\\s+" + BODY + "(을|를|에)");
+const MOD_WORDS = /^(왼쪽|오른쪽|양쪽|한쪽|두|양|자기|자신|스스로)$/;
+function selfSpanOk(str, at) {
+  const before = str.slice(0, at);
+  const sent = before.slice(Math.max(before.lastIndexOf("."), before.lastIndexOf("!"), before.lastIndexOf("?"), before.lastIndexOf("\n")) + 1);
+  const prev = (sent.trim().split(/\s+/).pop() || "").replace(/[^가-힣A-Za-z0-9]/g, "");
+  if (prev && !SELF_PREV_OK.test(prev)) return false;
+  if (new RegExp(BODY.slice(0, -1) + "|" + PERSON.slice(1)).test(prev) && /에$/.test(prev)) return false; // '엄마 얼굴에 머리를'
+  const m = sent.match(OTHER_BEFORE);
+  if (m && !MOD_WORDS.test((m[0].trim().split(/\s+/)[0] || ""))) return false; // 앞에 '선생님 팔을 잡고', '엄마 손을 끌어와' 등
+  return true;
+}
+// 자해·공격 나누기 (원장 승인 2026-12-08)
+// FAST 앞장에서 '자해행동'만 체크했으면 자해 문장만, '공격성'·'파괴행동'만 체크했으면 공격 문장만 넣는다.
+// 다만 표적행동 글에 반대쪽 행동이 보이면(조금이라도 의심되면) 둘 다로 둔다. 체크가 없거나 둘 다 체크했으면 예전처럼 둘 다.
+function harmKinds(texts, spit, boxes) {
+  const box = (boxes || []).join(" ");
+  const selfBox = /자해행동/.test(box), aggrBox = /공격성|파괴행동/.test(box);
+  const both = { sib: true, aggr: true };
+  if (selfBox === aggrBox) return both;
+  // 글이 아주 길거나 띄어쓰기 없이 길게 붙어 있으면 계산이 느려질 수 있어 예전처럼 둘 다로 둔다
+  const all = texts.map((x) => String(x || "")).join(" ");
+  if (all.length > 1500 || /\S{80,}/.test(all)) return both;
+  // ownSelf: 자기 몸일 수 있는 행동이 보임 / otherAggr: 남·물건에 하는 행동일 수 있는 것이 보임 (둘 다 넉넉하게 잡는다)
+  let ownSelf = false, otherAggr = !!spit;
+  const PERSON_END = new RegExp("(?!아이$|아동$|학생$)" + "[가-힣]*" + PERSON + "(들)?$"); // '아이 머리'는 자기 아이를 부르는 말일 수 있음
+  texts.forEach((x) => {
+    let t = String(x || "").replace(BEH_BOX_RE, " ");
+    if (!t.trim()) return;
+    if (SIB_EN.test(t)) ownSelf = true;
+    if (/[A-Za-z]{3,}/.test(t)) { ownSelf = true; otherAggr = true; } // 영어로 적은 설명은 나누지 않는다
+    if (/(자기|자신|스스로|본인|자해|자학|헤드\s*뱅|쿵쿵)/.test(t)) ownSelf = true;
+    if (new RegExp("(^|[^가-힣])지\\s+" + BODY).test(t)) ownSelf = true; // '지 머리를'(= 자기)
+    if (new RegExp("(^|[^가-힣])" + BODY + "(때리|치기|박기|깨물|긁|할퀴|뜯|꼬집)").test(t)) ownSelf = true; // 띄어쓰기 없이 '얼굴때리기'
+ // 공격 체크라도 자기 몸 이야기가 보이면 둘 다
+    if (OTHER_BODY_RE().test(t)) otherAggr = true; // 엄마 얼굴을, 친구 손을 …
+    t.replace(OTHER_OBJ(), (m, w) => {
+      if (!new RegExp("^(" + BODY.slice(1, -1) + "|종아리|정강이|뒤통수|턱|발목|딱지|상처|자기|자신|스스로|본인|자기\\s*자신)$").test(w)) otherAggr = true;
+      return m;
+    });
+    // 자해 체크인데 사람(엄마·친구·타인 등)과 다치게 하는 말이 함께 보이면 둘 다로 둔다
+    if (selfBox && new RegExp(PERSON).test(t) && new RegExp(HURT_V).test(t)) otherAggr = true;
+    [...SIB_SPANS, SIB_SELF_WORD, SIB_GENERIC()].forEach((re, i) => { t = t.replace(re, (m, ...r) => {
+      const str = r[r.length - 1], at = r[r.length - 2] + (m.match(/^[^가-힣]/) ? 1 : 0);
+      const sent = str.slice(0, at).split(/[.!?\n]/).pop();
+      const prev = (sent.trim().split(/\s+/).pop() || "").replace(/[^가-힣A-Za-z0-9]/g, "");
+      const strictSelf = i === 0 || selfSpanOk(str, at) && !OTHERS_BODY.test(str.slice(0, at));
+      if (!strictSelf) otherAggr = true; // 남의 몸일 수 있음
+      // 바로 앞 낱말이 사람 이름·호칭이 아니면 자기 몸일 수도 있음
+      if (strictSelf || !(PERSON_END.test(prev) || /(의|님)$/.test(prev))) ownSelf = true;
+      return " ";
+    }); });
+    AGGR_SPANS.forEach((re) => { if (re.test(t)) otherAggr = true; re.lastIndex = 0; });
+  });
+  if (selfBox) return otherAggr ? both : { sib: true, aggr: false };
+  return ownSelf ? both : { sib: false, aggr: true };
+}
 // 물건을 빼앗거나 가져가는 행동이 있을 때만 '가져간 물건 돌려받기' 문장을 넣는다 (원장 승인 2026-12-06)
 // 옷 벗기, 자리 이탈(교실 밖이 아닌 자리 뜨기), 소리가 나는 행동 (원장 승인 2026-12-07)
 const UNDRESS_RE = /(옷\s*(을\s*)?벗|탈의|바지\s*(를\s*)?내리|기저귀\s*(를\s*)?(빼|벗))/;
@@ -1775,9 +1890,9 @@ function generateBIP(func, childName, targetBeh, setting, secondaryFuncs = [], f
     .map((t) => flags.elope || flags.noSoundEx ? t.replace("예: 그 행동으로 생기는 소리·촉감·보이는 자극이 덜 생기도록 환경을 조정한다 — ", "") : t).map((t, i) => escTask && func === "tangible" && i === 1
     ? t + " 다만 과제 중 요청에는 '먼저 ○○, 그다음 △△'로 안내하고 정해진 분량을 마친 뒤 제공한다."
     // 센터 관심 + 공격: 또래가 맞지 않게 (원장 승인 2026-12-06)
-    : flags.harmful && !isSchool && /^짝수업·그룹 수업에서는 또래가/.test(t) ? t + " 맞을 위험이 있으면 또래를 먼저 다른 자리로 옮긴다." : t);
+    : flags.harmful && flags.aggr !== false && !isSchool && /^짝수업·그룹 수업에서는 또래가/.test(t) ? t + " 맞을 위험이 있으면 또래를 먼저 다른 자리로 옮긴다." : t);
   // 뛰쳐나가기: 데려온 뒤 대응 (부모님용과 맞춤, 원장 승인 2026-12-06)
-  if (flags.harmful && !isSchool && func !== "attention" && secs.includes("attention")) post.push("짝수업·그룹 수업에서 맞을 위험이 있으면 또래를 먼저 다른 자리로 옮긴다.");
+  if (flags.harmful && flags.aggr !== false && !isSchool && func !== "attention" && secs.includes("attention")) post.push("짝수업·그룹 수업에서 맞을 위험이 있으면 또래를 먼저 다른 자리로 옮긴다.");
   // 옷 벗기·자리 이탈: 그 자리에서 할 일 (원장 승인 2026-12-07)
   const painNow = func === "physical" || secs.includes("physical") || flags.painCheck;
   if (flags.undress) post.push((isSchool ? "옷을 벗으면 먼저 다른 학생의 시선을 가리고(가림막·자리 이동), " : "옷을 벗으면 ")
@@ -1801,7 +1916,7 @@ function generateBIP(func, childName, targetBeh, setting, secondaryFuncs = [], f
     // 자해·공격 ※ 문장이 맨 위에 들어가면, 아래 항목 속 같은 뜻의 단서는 빼서 되풀이를 막는다
     consequence: [...pre, ...painTop, ...secConTop, ...(pre.length ? ownCon.map(stripHarmClause) : ownCon), ...(pre.length || ownCon.some((t) => /자해·공격/.test(t)) ? secCon.map(stripHarmClause) : secCon.map((t, i) => secCon.slice(0, i).some((x) => /자해·공격/.test(x)) ? stripHarmClause(t) : t)), ...post].map(flags.teen ? teenize : (x) => x),
     secondaryFuncs: secs,
-    flags: { noExt: func === "physical", painFirst: !!(flags.painCheck || secs.includes("physical")), attn: func === "attention" || secs.includes("attention"), esc: func === "escape" || secs.includes("escape"), sens: func === "sensory" /* 2차 감각에는 감각 소거 항목이 없음 (2026-12-01) */, teen: !!flags.teen, harmful: !!flags.harmful, elope: !!flags.elope, grab: !!flags.grab, food: !!flags.food, undress: !!flags.undress, seat: !!flags.seat, noSoundEx: !!flags.noSoundEx, painCheck: !!(flags.painCheck && func !== "physical" && !secs.includes("physical")) },
+    flags: { noExt: func === "physical", painFirst: !!(flags.painCheck || secs.includes("physical")), attn: func === "attention" || secs.includes("attention"), esc: func === "escape" || secs.includes("escape"), sens: func === "sensory" /* 2차 감각에는 감각 소거 항목이 없음 (2026-12-01) */, teen: !!flags.teen, harmful: !!flags.harmful, sib: flags.harmful ? (flags.sib === undefined ? true : !!flags.sib) : false, aggr: flags.harmful ? (flags.aggr === undefined ? true : !!flags.aggr) : false, elope: !!flags.elope, grab: !!flags.grab, food: !!flags.food, undress: !!flags.undress, seat: !!flags.seat, noSoundEx: !!flags.noSoundEx, painCheck: !!(flags.painCheck && func !== "physical" && !secs.includes("physical")) },
   };
 }
 
@@ -3973,7 +4088,8 @@ function BIPSection({ c, assessments, onUpdateCase, readOnly = false, isAdmin = 
   const heavyRecs = (c.records || []).filter((r) => r && /중등도|중도/.test(String(r.severity || ""))).map((r) => r.behavior);
   const bipFlags = {
     teen: isTeenAge(c.age) || isTeenAge(ageOf(c)),
-    harmful: HARM_RE.test(coreText.join(" ")) || HARM_RE.test(heavyRecs.join(" ")) || spitAtPerson([...coreText, ...heavyRecs]),
+    harmful: harmText(coreText.join(" ")) || harmText(heavyRecs.join(" ")) || spitAtPerson([...coreText, ...heavyRecs]),
+    ...(() => { const k = harmKinds([...coreText, ...heavyRecs], spitAtPerson([...coreText, ...heavyRecs]), (c.assessments || []).flatMap((a) => a.preInfo ? (Array.isArray(a.preInfo.behaviors) ? a.preInfo.behaviors : [a.preInfo.behaviors]) : []).filter(Boolean).map(String)); return { sib: k.sib, aggr: k.aggr }; })(),
     elope: ELOPE_RE.test(behText),
     grab: GRAB_RE.test(behText),
     // 빼앗기와 음식이 같은 행동 글 하나에 함께 있을 때만 (다른 기록의 '간식 시간' 등에 걸리지 않게)
@@ -4639,8 +4755,7 @@ ${photoHtml(showPhotos.consequence)}
 <div class="secH"><span class="n">5</span><span class="t">위기 대처 및 안전</span></div>
 <div style="font-weight:700;font-size:13px;margin:4px 0 6px;">위기 상황일 때</div>
 ${li(crisisSafetyFor(bip.setting, bip.flags).crisis)}
-<div style="font-weight:700;font-size:13px;margin:12px 0 6px;">안전 수칙</div>
-${li(crisisSafetyFor(bip.setting, bip.flags).safety)}
+${(() => { const sf = crisisSafetyFor(bip.setting, bip.flags).safety; return `<div style="break-inside:avoid;page-break-inside:avoid;"><div style="font-weight:700;font-size:13px;margin:12px 0 6px;">안전 수칙</div>${li(sf.slice(0, 1))}</div>${li(sf.slice(1))}`; })()}
 </div>
 
 ${showVisualCardsX.length ? `<div class="sec sec-break">
