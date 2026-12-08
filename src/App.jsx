@@ -762,7 +762,7 @@ const QABF = {
   id: "QABF",
   name: "QABF",
   fullName: "행동기능 설문지 (Questions About Behavioral Functions)",
-  scale: "q0123", // X 해당 없음 / 0 전혀 아님 / 1 드물게 / 2 가끔 / 3 자주
+  scale: "q0123", // X 해당 없음 / 0 절대 아님 / 1 드물게 / 2 때때로 / 3 자주
   functions: {
     attention: "관심습득",
     escape: "회피",
@@ -771,31 +771,32 @@ const QABF = {
     tangible: "물건·활동 요구",
   },
   items: [
-    { q: "관심을 끌기 위해 행동을 보인다.", f: "attention" },              // 1
-    { q: "일하는 상황이나 학습상황에서 벗어나기 위해 행동을 보인다.", f: "escape" }, // 2
-    { q: "'자기자극'의 형태로 행동을 보인다.", f: "nonsocial" },             // 3
-    { q: "아픔을 느낄 때 행동을 보인다.", f: "physical" },                   // 4
-    { q: "좋아하는 장난감, 음식, 음료수와 같이 어떤 물건을 가지기 위해서 행동을 보인다.", f: "tangible" }, // 5
-    { q: "꾸중을 듣기를 즐겨하기 때문에 행동을 보인다.", f: "attention" },    // 6
-    { q: "옷 입기, 이 닦기, 일하기 등 어떤 과제를 수행하라고 했을 때 행동을 보인다.", f: "escape" }, // 7
-    { q: "방 안에 아무도 없어도 혼자서 행동을 보인다.", f: "nonsocial" },     // 8
-    { q: "평가대상자가 아플 때 더 많이 행동을 보인다.", f: "physical" },      // 9
-    { q: "평가대상자로부터 어떤 물건들을 제거하면 행동을 보인다.", f: "tangible" }, // 10
-    { q: "자신에게 관심을 끌기 위해 행동을 보인다.", f: "attention" },        // 11
-    { q: "특정 과제를 수행하기 싫어서 행동을 보인다.", f: "escape" },         // 12
-    { q: "아무것도 할 것이 없을 때 행동을 보인다.", f: "nonsocial" },         // 13
-    { q: "무엇인가 물리적/신체적으로 자신을 귀찮게 할 때 행동을 보인다.", f: "physical" }, // 14
-    { q: "평가대상자가 원하는 물건을 당신이 가지고 있을 때 행동을 보인다.", f: "tangible" }, // 15
-    { q: "평가대상자가 당신의 반응을 보고 싶어서 행동을 보인다.", f: "attention" }, // 16
-    { q: "다른 사람들로부터 혼자 있고 싶어서 행동을 보인다.", f: "escape" },   // 17
-    { q: "주변의 상황을 무시하며 심하게 반복행동을 보인다.", f: "nonsocial" }, // 18
-    { q: "신체적으로 불편할 때 행동을 보인다.", f: "physical" },              // 19
-    { q: "평가대상자가 원하는 물건을 또래가 가지고 있을 때 행동을 보인다.", f: "tangible" }, // 20
-    { q: "행동을 보일 때면 '여기 와서 나를 봐' '나를 바라봐'라고 이야기하는 것 같다.", f: "attention" }, // 21
-    { q: "행동을 보일 때면 '혼자 내버려둬' '무엇을 하라고 하지 마'라고 이야기하는 것 같다.", f: "escape" }, // 22
-    { q: "혼자 있어도 그 행동을 즐기는 것 같다.", f: "nonsocial" },          // 23
-    { q: "행동을 통해서 평가대상자가 아프다는 것을 말하는 것 같다.", f: "physical" }, // 24
-    { q: "행동을 보일 때 장난감, 음식, 특정 물건을 달라고 말하는 것 같다.", f: "tangible" }, // 25
+    // 검단ABA 실제 양식(행동 특성에 대한 설문 QABF 한글)과 같은 문구 (원장 결정 2026-12-08). 이 문항들은 '어떤 상황에서 대상 행동을 합니까?'에 답하는 형식
+    { q: "관심을 얻기 위해", f: "attention" }, // 1
+    { q: "과제나 학습 상황을 회피하기 위해", f: "escape" }, // 2
+    { q: "'자기 자극'(Self-Stimulation)을 위해", f: "nonsocial" }, // 3
+    { q: "통증을 느낄 때", f: "physical" }, // 4
+    { q: "좋아하는 장난감, 음식 등을 얻기 위해", f: "tangible" }, // 5
+    { q: "꾸중 듣는 것을 좋아하기 때문에", f: "attention" }, // 6
+    { q: "옷 입기, 이 닦기, 공부 등 무엇인가 하라고 지시받았을 때", f: "escape" }, // 7
+    { q: "방 안에 아무도 없을 때", f: "nonsocial" }, // 8
+    { q: "아플 때", f: "physical" }, // 9
+    { q: "무엇인가를 빼앗겼을 때", f: "tangible" }, // 10
+    { q: "주의를 끌기 위해", f: "attention" }, // 11
+    { q: "무언가를 하기 싫을 때", f: "escape" }, // 12
+    { q: "할 일이 없을 때", f: "nonsocial" }, // 13
+    { q: "뭔가 신체적으로 불편할 때", f: "physical" }, // 14
+    { q: "다른 사람이 자신이 원하는 것을 갖고 있을 때", f: "tangible" }, // 15
+    { q: "다른 사람의 반응을 얻기 위해", f: "attention" }, // 16
+    { q: "혼자 있고 싶을 때", f: "escape" }, // 17
+    { q: "주변 상황과 관계없이 반복적으로 그 행동을 함", f: "nonsocial" }, // 18
+    { q: "몸 상태가 안 좋기 때문에", f: "physical" }, // 19
+    { q: "친구가 자신이 원하는 걸 갖고 있을 때", f: "tangible" }, // 20
+    { q: "그 행동을 할 때, '이리 와서 나 좀 봐 주세요', '나를 보세요'라고 말하는 것 같습니까?", f: "attention" }, // 21
+    { q: "그 행동을 할 때, '날 좀 그냥 두세요', '이런 것을 시키지 마세요'라고 말하는 것 같습니까?", f: "escape" }, // 22
+    { q: "주위에 아무도 없을 때에도 그 행동을 즐기는 것 같습니까?", f: "nonsocial" }, // 23
+    { q: "그 행동이 아이의 건강이나 몸 상태가 좋지 않다는 것을 보여 주는 것 같습니까?", f: "physical" }, // 24
+    { q: "그 행동을 할 때, '(장난감, 음식 등을) 주세요'라고 말하는 것 같습니까?", f: "tangible" }, // 25
   ],
 };
 
@@ -811,25 +812,25 @@ const MAS = {
     attention: "관심얻기",
     tangible: "획득",
   },
-  // 표준 MAS 순서 (검단ABA 실제 사용 양식과 동일): 기능이 감각→회피→관심→획득 순으로 순환
-  // 감각 1,5,9,13 / 회피 2,6,10,14 / 관심 3,7,11,15 / 획득 4,8,12,16
+  // 검단ABA 실제 양식(도전적 행동 동기사정척도 엑셀)과 같은 순서·문구 (원장 결정 2026-12-08)
+  // 감각 1~4 / 회피 5~8 / 관심 9~12 / 획득 13~16 — 종이 양식 사진을 번호대로 읽어도 기능이 맞게 들어감
   items: [
-    { q: "대상자는 오랫동안(2,3시간) 혼자 있을 때 문제행동을 계속적으로 반복하는가?", f: "sensory" },       // 1 감각
-    { q: "어렵고 하기 싫은 일을 시키면 문제행동을 시작하는가?", f: "escape" },                          // 2 회피
-    { q: "당신이 다른 사람과 이야기하고 있으면 문제행동을 하는가?", f: "attention" },                    // 3 관심
-    { q: "대상자에게 음식이나 물건을 갖지 못하게 하거나, 활동을 못하게 하면 문제행동을 하는가?", f: "tangible" }, // 4 획득
-    { q: "주변에 아무도 없으면 아주 오랫동안 같은 방식으로 문제행동을 반복하는가?(예, 한 시간 내내 몸을 앞뒤로 흔드는 것 등)", f: "sensory" }, // 5 감각
-    { q: "대상자에게 어떤 요구를 하면 문제행동을 하는가?", f: "escape" },                              // 6 회피
-    { q: "대상자에게 주던 관심을 중단하면 문제행동을 하는가?", f: "attention" },                        // 7 관심
-    { q: "위 행동은 가질 수(먹을 수, 할 수) 없다고 알고있는 물건, 음식, 활동 등을 얻고자(먹고자, 하고자) 할 때 일어납니까?(제한된 것을 얻고, 하고 싶을 때)", f: "tangible" }, // 8 획득
-    { q: "대상자가 문제행동을 즐기는 것처럼 보이는가?(문제행동으로 생긴 빛, 소리, 맛, 냄새, 촉감 등을 즐기는가?)", f: "sensory" }, // 9 감각
-    { q: "당신이 원하는 것을 시킬 때 대상자가 당신을 화나게 하거나 괴롭히기 위하여 문제행동을 하는 것 같은가?", f: "escape" }, // 10 회피
-    { q: "관심을 보이지 않을 때 대상자는 당신을 화나게 하거나 괴롭히기 위하여 문제행동을 하는 것 같은가?(예, 전화를 하거나 다른 사람과 이야기 할 때)", f: "attention" }, // 11 관심
-    { q: "요구하는 장난감이나 음식이나 활동을 허용하면 대상자는 잠시 후 바로 문제행동을 멈추는가?", f: "tangible" }, // 12 획득
-    { q: "문제행동을 할 때 대상자는 자기 주변에서 일어나고 있는 일에 개의치 않고 문제행동을 계속하는가?", f: "sensory" }, // 13 감각
-    { q: "대상자에게 하던 어떤 요구를 철회하면 바로(1-5분 내에) 문제행동이 중단되는가?", f: "escape" }, // 14 회피
-    { q: "상대방(타인)과 함께 시간을 보내기 위해 위의 행동을 하는 것 같습니까?", f: "attention" }, // 15 관심
-    { q: "대상자는 자기가 원하는 것을 하지 못하게 할 때 문제행동을 하는 것 같은가?", f: "tangible" }, // 16 획득
+    { q: "위의 행동은 오랜 시간 혼자 있을 때 나타납니까?", f: "sensory" }, // 1
+    { q: "주변에 아무도 없으면 아주 오랜 시간동안 반복적으로 일어납니까?", f: "sensory" }, // 2
+    { q: "위의 행동을 하는 것을 즐기는 것으로 보입니까? (소리, 냄새, 맛, 시각적 즐거움)", f: "sensory" }, // 3
+    { q: "위의 행동이 발생할 때, 주위에서 일어나는 일을 의식하지 못합니까?", f: "sensory" }, // 4
+    { q: "위의 행동은 어려운 과업 수행을 요구받을 때 일어납니까?", f: "escape" }, // 5
+    { q: "위의 행동은 어떤 요구를 할 때 일어납니까?", f: "escape" }, // 6
+    { q: "어떤 것을 요구할 때, 상대방을 당황스럽거나 화나게 하려고 위의 행동을 하는 것 같습니까?", f: "escape" }, // 7
+    { q: "주어진 과제를 멈춘 후(1~5분 내) 위의 행동이 중지됩니까?", f: "escape" }, // 8
+    { q: "위의 행동은 다른 사람들과 이야기하고 있을 때 일어납니까?", f: "attention" }, // 9
+    { q: "위의 행동은 대상자에게서 관심을 다른 데로 돌릴 때 일어납니까?", f: "attention" }, // 10
+    { q: "관심을 주지 않을 때, 상대방을 당황스럽거나 화나게 하려고 위의 행동을 하는 것 같습니까?", f: "attention" }, // 11
+    { q: "상대방(타인)과 함께 시간을 보내기 위해 위의 행동을 하는 것 같습니까?", f: "attention" }, // 12
+    { q: "위의 행동은 가질 수(먹을 수, 할 수) 없다고 알고 있는 물건, 음식, 활동 등을 얻고자(먹고자, 하고자) 할 때 일어납니까? (제한된 것을 얻고, 하고 싶을 때)", f: "tangible" }, // 13
+    { q: "위의 행동은 좋아하는 음식, 활동, 물건 등을 제거했을 때 일어납니까?", f: "tangible" }, // 14
+    { q: "위의 행동은 요구 사항(물건, 음식, 활동 등)이 제공된 후에 짧게라도 행동이 멈추었습니까?", f: "tangible" }, // 15
+    { q: "원하는 일을 할 수 없을 때 위의 행동을 하는 것 같습니까?", f: "tangible" }, // 16
   ],
 };
 
@@ -845,19 +846,19 @@ const SCALE_OPTIONS = {
   ],
   q0123: [
     { v: "x", label: "X", score: null, hint: "해당 없음" },
-    { v: "0", label: "0", score: 0, hint: "전혀 아님" },
+    { v: "0", label: "0", score: 0, hint: "절대 아님" },
     { v: "1", label: "1", score: 1, hint: "드물게" },
-    { v: "2", label: "2", score: 2, hint: "가끔" },
+    { v: "2", label: "2", score: 2, hint: "때때로" },
     { v: "3", label: "3", score: 3, hint: "자주" },
   ],
   s0to6: [
     // MAS 원 척도 기준: Never / Almost never / Seldom / Half the time / Usually / Almost always / Always
     { v: "0", label: "0", score: 0, hint: "전혀 아님" },
     { v: "1", label: "1", score: 1, hint: "거의 아님" },
-    { v: "2", label: "2", score: 2, hint: "드물게" },
-    { v: "3", label: "3", score: 3, hint: "절반 정도" },
-    { v: "4", label: "4", score: 4, hint: "대체로" },
-    { v: "5", label: "5", score: 5, hint: "거의 언제나" },
+    { v: "2", label: "2", score: 2, hint: "가끔" },
+    { v: "3", label: "3", score: 3, hint: "중간 정도" },
+    { v: "4", label: "4", score: 4, hint: "대부분" },
+    { v: "5", label: "5", score: 5, hint: "거의" },
     { v: "6", label: "6", score: 6, hint: "언제나" },
   ],
 };
@@ -957,15 +958,15 @@ function FUNC_MEANING(func, name, target, setting) {
   const who = displayName(name);
   const place = setting === "school" ? "학급" : "치료 상황";
   const base = {
-    attention: `${who}의 도전적 행동은 예측할 수 없는 돌발 행동이 아니라, "나에게 관심을 주세요"라는 의사를 적절한 방식으로 전달하지 못해 대신 쓰게 된 학습된 의사소통 수단입니다.`,
-    escape: `${who}의 도전적 행동은 예측할 수 없는 돌발 행동이 아니라, "이 활동을 하고 싶지 않다"는 거절·회피 의사를 적절한 방식으로 전달하지 못해 대신 쓰게 된 학습된 의사소통 수단입니다.`,
-    sensory: `${who}의 도전적 행동은 문제 삼아야 할 '나쁜 버릇'이 아니라, 충족되지 못한 감각 욕구가 겉으로 드러난 신호입니다.`,
-    tangible: `${who}의 도전적 행동은 예측할 수 없는 돌발 행동이 아니라, "그것을 갖고 싶다·하고 싶다"는 요구를 적절한 방식으로 전달하지 못해 대신 쓰게 된 학습된 의사소통 수단입니다.`,
+    attention: `${who}의 도전적 행동은 "나에게 관심을 주세요"라는 의사를 적절한 방식으로 전달하지 못해 대신 쓰게 된, 학습된 의사소통 수단이다.`,
+    escape: `${who}의 도전적 행동은 "이 활동을 하고 싶지 않다"는 거절·회피 의사를 적절한 방식으로 전달하지 못해 대신 쓰게 된, 학습된 의사소통 수단이다.`,
+    sensory: `${who}의 도전적 행동은 충족되지 못한 감각 욕구가 겉으로 드러난 것이다.`,
+    tangible: `${who}의 도전적 행동은 "그것을 갖고 싶다·하고 싶다"는 요구를 적절한 방식으로 전달하지 못해 대신 쓰게 된, 학습된 의사소통 수단이다.`,
   };
   if (func === "physical") {
-    return `${who}의 도전적 행동은 감각을 추구하는 자기자극이 아니라, 신체적 불편·통증 등 내부의 고통 상태에서 벗어나려는 신호일 수 있습니다. 이 경우 보호자에게 진료를 권해 의학적 원인(질환·통증·수면·투약 등)을 먼저 확인해야 하며, 확인을 기다리는 동안에도 불편을 알리는 표현 지도와 환경 조정은 함께 진행합니다.`;
+    return `${who}의 도전적 행동은 감각 추구(자기자극)보다는 통증·불편에 대한 반응일 수 있으므로, 의학적 원인 확인이 먼저 필요하다.`;
   }
-  return `${base[func] || base.escape} 대체행동을 가르치고 행동 뒤에 따르는 결과(강화)를 바꾸면 ${place}에서 변화를 기대할 수 있는 표적행동입니다.`;
+  return `${base[func] || base.escape} 대체행동 교수와 후속결과(강화) 조정으로 ${place}에서 변화를 기대할 수 있다.`;
 }
 
 
@@ -1006,7 +1007,7 @@ const CRISIS_SAFETY = {
     ],
   },
   parent: [
-    "행동이 갑자기 심해지거나 다칠 위험이 있으면 혼자 견디지 마시고 센터에 바로 알리시는 편이 좋습니다. 크게 다쳤다면 먼저 119에 연락하시면 됩니다.",
+    "행동이 갑자기 심해지거나 다칠 위험이 있으면 센터에 바로 알리시는 편이 좋습니다. 크게 다쳤다면 먼저 119에 연락하시면 됩니다.",
     "자해 행동이 나오는 동안에는 몸을 붙잡기보다 베개나 쿠션을 대어 머리와 몸을 보호하시면 됩니다. 아이가 자기 몸을 다치게 했다면 먼저 상처를 확인하시고, 머리를 세게 부딪친 뒤 잠깐이라도 정신을 잃었거나, 토하거나, 평소보다 처지고 졸려 하거나, 경련이 있거나, 걸음이 평소와 다르면 바로 119에 연락하시고, 그런 모습이 없어도 그날은 자주 살펴보시면 됩니다. 상처가 깊거나 피가 멈추지 않을 때도 119에 연락하시고, 상처가 반복되면 병원 진료를 받으신 뒤 센터에 알리시면 됩니다.",
     "때리거나 던지는 행동이 있을 때는 다른 가족이나 주변 사람이 다치지 않게 거리를 두시고, 위험한 물건은 미리 치워 두시는 편이 좋습니다. 자해와 때리기가 함께 나오면 가능하면 혼자 다가가지 마시고 다른 어른 가족을 먼저 부르시고 형제는 다른 방으로 보내시며, 다가갈 때는 부모님 몸 앞에 쿠션을 들어 막으시고 아이가 머리를 부딪치는 바닥이나 벽 쪽에 쿠션을 대어 주시면 됩니다.",
   ],
@@ -1046,6 +1047,13 @@ function crisisSafetyFor(setting, flags) {
   if (f.noExt) safety = safety.filter((t) => !/^소거 절차를 쓸 때/.test(t))
     .map((t) => t.replace(/\s*감각 소거·차단 같은 절차는[^.]*\./, "").replace(/ 행동 뒤의 대응은 4번 계획을 따르며[^.]*\./, ""));
   // (2026-12-02 검토 3명: 자해·공격 문서에도 '소거를 단독으로 쓰지 않는다'를 그대로 둔다)
+  // 표적행동이 자해·공격이 아니면 '자해가 있을 때'·'공격·던지기가 있을 때' 줄 대신 새로 나오면 보고하는 한 줄 (원장 승인 2026-12-08)
+  if (flags && !f.harmful) {
+    safety = [...safety.filter((t) => !/^(자해가 있을 때|공격·던지기가 있을 때):/.test(t)),
+      school ? "자해·공격·던지기가 새로 나타나면 학교 보고 절차에 따라 알리고 안전 수칙과 대응을 PBS 자문위원과 다시 정한다."
+        : "자해·공격·던지기가 새로 나타나면 당일 원장에게 보고하고 안전 수칙과 대응을 함께 다시 정한다."];
+    crisis = crisis.map((t) => t.replace("자해가 있으면 아래 안전 수칙의 '자해가 있을 때' 방법으로 보호한다.", "자해가 있으면 몸을 붙잡지 않는 범위에서 쿠션·매트를 대어 머리와 몸을 보호한다."));
+  }
   if (!f.elope) return { crisis, safety };
   // 이탈 아이에게는 '거리 확보'가 놓치는 쪽으로 읽히지 않게 덧붙인다
   crisis = crisis.map((t) => t.replace(/거리를 확보하며,/, "거리를 확보하되 뛰쳐나갈 수 있는 경우에는 시야에서 놓치지 않으며,"));
@@ -1058,8 +1066,8 @@ function crisisSafetyFor(setting, flags) {
 
 // 부모님용: 처음엔 더 심해질 수 있음 (원장 승인 2026-12-01)
 const PARENT_BURST = {
-  escape: "이렇게 바꾸면 처음에는 문제행동이 잠시 더 심해질 수 있으나, 그때 과제를 거두면 더 심하게 해야 피할 수 있다고 배우게 되므로 흔들리지 않고 일관되게 대응하시면 됩니다.",
-  tangible: "이렇게 바꾸면 처음에는 문제행동이 잠시 더 심해질 수 있으나, 그때 원하는 것을 주면 더 심하게 해야 얻는다고 배우게 되므로 흔들리지 않고 일관되게 대응하시면 됩니다.",
+  escape: "이렇게 바꾸면 처음에는 문제행동이 잠시 더 심해질 수 있으나, 그때 과제를 거두시면 더 심하게 해야 피할 수 있다고 배우게 되므로 흔들리지 않고 일관되게 대응하시면 됩니다.",
+  tangible: "이렇게 바꾸면 처음에는 문제행동이 잠시 더 심해질 수 있으나, 그때 원하는 것을 주시면 더 심하게 해야 얻는다고 배우게 되므로 흔들리지 않고 일관되게 대응하시면 됩니다.",
 };
 const PARENT_ESC_R0 = "문제행동이 나왔다고 과제를 거두시면 \"이렇게 하면 안 해도 되는구나\"를 배우게 되므로, 행동이 나온 직후에는 양을 줄여 주기보다 말이나 시범으로 도와주시면서 마무리하게 하시는 편이 좋습니다. 다만 몸을 잡고 억지로 시키지는 마시고, 양을 줄이려면 시작하기 전에 미리 정해 두시면 됩니다.";
 // 2차 기능으로 붙을 때의 부모님용 문장: 가르치기와 '그렇게 표현하면 바로 들어주기'를 한 문장으로 (원장 승인 2026-12-01)
@@ -1079,7 +1087,7 @@ const PARENT_SEC = {
 // 부모님용 쉬운 버전 — 전문용어 없이, 예시 풍부. 문장 끝은 "~해 주세요"만 반복하지 않고 변주
 const PARENT_BIP = {
   attention: {
-    why: "아이가 이런 행동을 하는 것은 말썽을 부리려는 것이 아니라, \"나를 봐 주세요\", \"관심을 가져 주세요\"라는 마음의 표현입니다. 아직 그 마음을 적절한 말이나 행동으로 나타내는 법을 배우지 못해서, 문제행동으로 관심을 얻으려는 것입니다.",
+    why: "아이가 이런 행동을 하는 것은 \"나를 봐 주세요\", \"관심을 가져 주세요\"라는 마음의 표현입니다. 아직 그 마음을 적절한 말이나 행동으로 나타내는 법을 배우지 못해서, 문제행동으로 관심을 얻으려는 것입니다.",
     prevent: [
       "아이가 얌전히 잘 있을 때 먼저 다가가 관심을 주시는 편이 좋습니다. 문제행동이 나오기 전에 미리, 자주(예: 5~10분마다) \"잘하고 있구나\" 하고 눈을 맞추며 칭찬하시면 됩니다. 다만 문제행동을 한 바로 뒤라면 잠깐 미루셨다가 하시면 됩니다.",
       "관심을 언제 받을 수 있는지 미리 알려 주시면, 아이가 안심하고 기다릴 수 있습니다. 예를 들어 \"이거 다 하면 안아 줄게\"처럼 예고하시면 됩니다.",
@@ -1106,7 +1114,7 @@ const PARENT_BIP = {
       "무엇을 얼마나 하는지 그림이나 순서표로 보여 주시는 편이 좋습니다. 끝이 보이면(\"먼저 이거, 그다음 이거\") 아이가 훨씬 잘 견딥니다.",
     ],
     teach: [
-      "\"쉬고 싶어요\", \"도와주세요\"를 말이나 카드로 표현하도록 가르치시면 됩니다. 벗어나려는 행동 대신 쉬거나 도움을 청하는 방법을 알려 주는 것입니다.",
+      "\"쉬고 싶어요\", \"도와주세요\"를 말이나 카드로 표현하도록 가르치시면 됩니다. 벗어나려는 행동 대신 쉬거나 도움을 청하는 방법을 알려 주시면 됩니다.",
       "아이가 이렇게 표현하면 바로 짧게 쉬게 하거나 도와주시면 되는데, 그래야 \"이렇게 말하면 되는구나\"를 배웁니다.",
       "쉬고 싶다고 알리는 것이 자리 잡으면 참는 것도 함께 가르치시는 것이 적절합니다. \"이거 하나만 더 하고 쉬자\"처럼 아주 조금씩 늘려 가시면 됩니다.",
     ],
@@ -1118,7 +1126,7 @@ const PARENT_BIP = {
     ],
   },
   sensory: {
-    why: "아이가 이런 행동을 하는 것은 몸이 원하는 감각(만지는 느낌, 움직이는 느낌, 보는 느낌 등)을 채우려는 것일 수 있습니다. 말썽을 부리려는 것이 아니라 아이의 몸이 그 자극을 필요로 하는 것이어서, 누가 보고 있든 없든 비슷하게 나타날 수 있습니다.",
+    why: "아이가 이런 행동을 하는 것은 몸이 원하는 감각(만지는 느낌, 움직이는 느낌, 보는 느낌 등)을 채우려는 것일 수 있습니다. 아이의 몸이 그 자극을 필요로 해서 하는 행동이므로, 누가 보고 있든 없든 비슷하게 나타날 수 있습니다.",
     prevent: [
       "무엇을 보거나 듣거나 만지거나 입에 넣을 때, 또는 몸을 움직일 때 행동이 나오는지 살펴보시고, 그와 비슷한 느낌을 안전하게 주는 도구를 손 닿는 곳에 두시는 편이 좋습니다.",
       "정해진 시간에 미리 감각 놀이를 하게 하시는 편이 좋은데, 예를 들어 20~30분마다 2~3분씩 좋아하는 감각 활동을 하면 문제행동으로 자극을 찾을 필요가 줄어듭니다. 다만 문제행동을 한 바로 뒤라면 감각 활동은 잠깐 미루셨다가 하시면 됩니다.",
@@ -1150,7 +1158,7 @@ const PARENT_BIP = {
       "차례 지키기와 나눠 쓰기도 함께 알려 주시는 편이 좋으며, 특히 다른 아이와 함께 있을 때 필요합니다.",
     ],
     respond: [
-      "문제행동을 할 때는 원하는 것을 주지 않는 것이 중요합니다. 그때 주면 \"이렇게 하면 얻는구나\"를 배우게 됩니다.",
+      "문제행동을 할 때는 원하는 것을 주지 않는 것이 중요합니다. 그때 주시면 \"이렇게 하면 얻는구나\"를 배우게 됩니다.",
       "대신 바르게 요청하면 바로 주시면 됩니다. 처음에는 \"주세요\"라고 말하거나 카드를 건넬 때마다 즉시 반응해 주시고, 바르게 요청하는 것이 익숙해지면 \"조금 있다가 줄게\" 하고 잠깐 기다리게 하는 경우를 조금씩 섞으시고, 잘 기다리면 그때 주시면 됩니다. 다른 아이가 가지고 노는 물건이면 같은 것을 하나 더 두시거나, \"빌려줘\"라고 요청하고 차례를 기다리게 하시면 됩니다.",
       PARENT_BURST.tangible,
     ],
@@ -1234,6 +1242,9 @@ function parentBipFor(func, setting, secondaryFuncs = [], flags = null) {
   // 감각 + 뛰쳐나가기: '소리나 느낌' 예시는 맞지 않으므로 뺀다 (2026-12-06)
   // 자해·공격도 '소리나 느낌' 예시를 빼고 바로 센터와 상의로 (2026-12-06)
   if (fl.elope || fl.harmful || fl.noSoundEx) b = { ...b, respond: b.respond.map((t) => t.replace(" 예를 들어 그 행동으로 나는 소리나 느낌이 덜 생기도록 주변을 바꾸실 수 있습니다.", "")) };
+  // 소리 나는 행동도, 자해·공격도 아니면 '자극 줄이기'가 무엇인지 알기 어려우므로 차분하게 반응하기만 남긴다 (원장 승인 2026-12-08)
+  if ((fl.noSoundEx || fl.elope) && !fl.harmful) b = { ...b, respond: b.respond.map((t) => t.startsWith("문제행동에는 차분하게 반응하시는 편이 좋으며, 가능하면 그 행동이 주는 자극을")
+    ? "문제행동에는 차분하게 반응하시는 편이 좋습니다." : t) };
   if (fl.harmful) b = { ...b, respond: b.respond.map((t) => t.startsWith("하던 일을 이어 가게 하는 과정이 관심을 받는 시간이 되지 않도록")
     ? t.replace("하던 일을 이어 가게 하는 과정이", "가벼운 다른 행동 뒤에 하던 일을 이어 가게 할 때는, 그 과정이") : t) };
   // 뛰쳐나가기: 반응 칸에도 '먼저 따라가 데려오기'
@@ -1297,9 +1308,10 @@ function docTiers(agg, bip) {
 }
 function docTierNote(tiers, bip) {
   const parts = [];
-  if (bip.secManual && (bip.secondaryFuncs || []).length) parts.push("※ 2차 기능은 평가 점수가 아니라 관찰을 바탕으로 직접 선택했습니다.");
-  if (tiers.some((t) => t.tier === "tertiary")) parts.push("※ 별도 기능은 이 중재안에 포함하지 않았습니다." + (bip.func === "physical" ? " (신체 기능이 1차이면 의학적 원인을 확인한 뒤 다시 평가합니다)" : "")
-    + (bip.flags && bip.flags.painCheck && (bip.consequence || []).some((t) => String(t).includes("통증·신체 불편 점수도")) ? " 다만 통증·신체 불편 점수가 높게 나와 4번에 몸 상태를 먼저 확인하는 문장을 넣었습니다." : ""));
+  if (bip.secManual && (bip.secondaryFuncs || []).length) parts.push("※ 2차 기능은 평가 점수가 아니라 관찰을 바탕으로 직접 선택했다.");
+  if (tiers.some((t) => t.tier === "tertiary")) parts.push((bip.flags && bip.flags.painCheck && (bip.consequence || []).some((t) => String(t).includes("통증·신체 불편 점수도"))
+    ? "※ 별도 기능은 이 중재안에 포함하지 않으며, 통증·신체 불편 점수가 높게 나와 4번에 몸 상태를 먼저 확인하는 항목을 둔다."
+    : "※ 별도 기능은 이 중재안에 포함하지 않는다.") + (bip.func === "physical" ? " (원인 확인 뒤 다시 평가한다)" : ""));
   return parts.join(" ");
 }
 // 주 기능 줄: 직접 고른 경우 "(사회적 부적강화, 직접 선택)"처럼 괄호를 하나로
@@ -1343,7 +1355,7 @@ function parentSafetyFor(setting, flags) {
 // 기능별 중재 라이브러리 — ABA 표준 4구성
 const INTERVENTION_LIB = {
   attention: {
-    hypothesis: (name, beh) => `${name}${K(name,"은","는")} 주변 어른이나 또래의 관심이 부족할 때 ${beh}을 통해 관심을 얻으려는 것으로 추정됩니다. 즉, 이 행동은 '나를 봐 주세요'라는 기능을 합니다.`,
+    hypothesis: (name, beh) => `${name}${K(name,"은","는")} 주변 어른이나 또래의 관심이 부족할 때 ${beh}을 통해 관심을 얻으려는 것으로 추정된다.`,
     antecedent: [
       "행동 발생과 관계없이 정해진 시간 간격(예: 5~10분마다)으로 미리 긍정적 관심을 주어, 관심을 얻으려 행동할 필요 자체를 줄인다 (비유관 관심, NCR). 제공 시점이 도전적 행동 직후와 겹치면 몇 초 미룬다.",
       "관심을 받을 수 있는 시점을 미리 예고한다. 예: '5분 동안 혼자 해 보고, 다 하면 선생님이 크게 칭찬해 줄게'로 예측 가능성을 높인다.",
@@ -1369,7 +1381,7 @@ const INTERVENTION_LIB = {
     ],
   },
   escape: {
-    hypothesis: (name, beh) => `${name}${K(name,"은","는")} 어렵거나 하기 싫은 과제·요구가 제시될 때 그 상황에서 벗어나기 위해 ${beh}을 보이는 것으로 추정됩니다. 즉, 이 행동은 '이걸 그만하고 싶어요'라는 기능을 합니다.`,
+    hypothesis: (name, beh) => `${name}${K(name,"은","는")} 어렵거나 하기 싫은 과제·요구가 제시될 때 그 상황에서 벗어나기 위해 ${beh}을 보이는 것으로 추정된다.`,
     antecedent: [
       "잘 따르는 쉬운 지시 여러 개를 빠르게 연달아 제시해 각각 강화한 뒤 어려운 지시를 제시한다 (행동 관성: 고확률 지시 연속). 과제 난이도도 아동 수준에 맞게 조정한다.",
       "과제를 작게 나누고 중간에 계획된 짧은 휴식을 미리 넣는다 (과제 분할).",
@@ -1394,7 +1406,7 @@ const INTERVENTION_LIB = {
     ],
   },
   sensory: {
-    hypothesis: (name, beh) => `${name}의 ${beh}은 특정 감각적 자극 자체가 주는 만족 때문에 유지되는 것으로 추정됩니다 (자동강화). 주변 사람의 반응과 관계없이(혼자 있거나 할 일이 없을 때도) 나타나는지 관찰해 이 가설을 확인합니다.`,
+    hypothesis: (name, beh) => `${name}의 ${beh}은 특정 감각적 자극 자체가 주는 만족 때문에 유지되는 것으로 추정된다 (자동강화). 주변 사람의 반응과 관계없이(혼자 있거나 할 일이 없을 때도) 나타나는지 관찰해 이 가설을 확인한다.`,
     antecedent: [
       "유사한 감각을 주는 적절한 대체 활동을 환경에 풍부하게 배치한다 (환경 풍부화). 예: 촉각 자극이면 촉감 놀잇감, 구강 자극이면 씹기 목걸이, 전정 자극이면 짐볼·흔들의자를 손 닿는 곳에 둔다.",
       "선호 감각 활동을 행동과 관계없이 정해진 시간에 제공한다 (비유관 강화, NCR). 예: 20~30분마다 2~3분씩 감각 놀이를 일정에 넣어, 행동으로 자극을 얻을 필요 자체를 줄인다. 이때 도전적 행동 직후라면 감각 활동을 잠깐 미룬다.",
@@ -1415,11 +1427,11 @@ const INTERVENTION_LIB = {
       "도전적 행동이 없는 시간 간격에 강화를 제공한다 (타행동 차별강화, DRO). 간격은 현재 행동 빈도에 맞춰 짧게 시작해 점차 늘린다.",
       "가능한 경우 그 행동이 주는 감각 자극을 차단·감소시킨다 (감각 소거). 예: 그 행동으로 생기는 소리·촉감·보이는 자극이 덜 생기도록 환경을 조정한다 — 반드시 안전 범위 내에서 하며, 자해 행동에는 원장 확인 후 적용한다.",
       "도전적 행동에는 감각적 결과를 최소화하고 반응을 중립적으로 유지한다 (관심·반응이 부가 강화가 되지 않도록).",
-      "강화 효과를 유지하기 위해 대체 감각 활동의 종류를 주기적으로 바꿔 포화를 방지한다. ※ 감각 자극 때문에 유지되는 부분은 관심을 끊는 방식의 소거로는 줄지 않고 감각 소거도 쓸 수 있는 범위가 좁으므로, 대체행동 교수와 환경 조정이 핵심이다.",
+      "강화 효과를 유지하기 위해 대체 감각 활동의 종류를 주기적으로 바꿔 포화를 방지한다. ※ 감각 자극 때문에 유지되는 부분은 관심을 끊는 방식의 소거로는 줄지 않고 감각 소거도 쓸 수 있는 범위가 좁으므로, 대체행동 교수와 환경 조정을 중심으로 운영한다.",
     ],
   },
   tangible: {
-    hypothesis: (name, beh) => `${name}${K(name,"은","는")} 원하는 물건·음식·활동을 얻지 못하거나 빼앗겼을 때 이를 얻기 위해 ${beh}을 보이는 것으로 추정됩니다. 즉, 이 행동은 '그걸 갖고 싶어요'라는 기능을 합니다.`,
+    hypothesis: (name, beh) => `${name}${K(name,"은","는")} 원하는 물건·음식·활동을 얻지 못하거나 빼앗겼을 때 이를 얻기 위해 ${beh}을 보이는 것으로 추정된다.`,
     antecedent: [
       "선호물 이용 규칙과 시간을 시각적으로 미리 안내한다 (예: 타이머, '지금-다음' 카드).",
       "선호물 종료(전이) 전에 미리 예고하고, 다음에 다시 할 수 있음을 알려 준다 (전이 예고).",
@@ -1443,7 +1455,7 @@ const INTERVENTION_LIB = {
     ],
   },
   physical: {
-    hypothesis: (name, beh) => `${name}의 ${beh}은 신체적 불편·통증 등 내부의 고통 상태에서 벗어나기 위해 나타나는 것으로 추정됩니다 (자동 부적강화). 특정 신체 부위와 관련되는지, 컨디션이 나쁜 날 늘어나는지 관찰해 이 가설을 확인합니다.`,
+    hypothesis: (name, beh) => `${name}의 ${beh}은 신체적 불편·통증 등 내부의 고통 상태에서 벗어나기 위해 나타나는 것으로 추정된다 (자동 부적강화). 특정 신체 부위와 관련되는지, 컨디션이 나쁜 날 늘어나는지 관찰해 이 가설을 확인한다.`,
     antecedent: [
       "가장 먼저 의학적 원인 확인을 권한다. 보호자에게 소아청소년과·치과·이비인후과 등의 진료를 권해 통증·질환(중이염, 치통, 변비 등 위장 문제, 두통, 알레르기 등)·수면·투약 부작용 여부를 의료진에게 확인받도록 한다.",
       "통증·불편이 심해지는 조건을 기록·파악한다 (예: 특정 시간대, 식사 전후, 수면 부족, 특정 자세·소음). ABC 기록에 신체 상태·컨디션을 함께 남긴다.",
@@ -1475,7 +1487,7 @@ const INTERVENTION_LIB = {
 // ══════════════════════════════════════════════
 const INTERVENTION_LIB_SCHOOL = {
   attention: {
-    hypothesis: (name, beh) => `${name}${K(name,"은","는")} 교실에서 교사나 또래의 관심이 부족할 때 ${beh}을 통해 관심을 얻으려는 것으로 추정됩니다. 학급 전체를 지도하는 교사가 개별 관심을 주기 어려운 상황에서 이 행동이 더 자주 나타날 수 있습니다.`,
+    hypothesis: (name, beh) => `${name}${K(name,"은","는")} 교실에서 교사나 또래의 관심이 부족할 때 ${beh}을 통해 관심을 얻으려는 것으로 추정된다. 학급 전체를 지도하는 교사가 개별 관심을 주기 어려운 상황에서 이 행동이 더 자주 나타날 수 있다.`,
     antecedent: [
       "수업 중 정기적으로 관심을 주는 시점을 미리 정한다 (예: 순회지도 동선에 이 학생 좌석을 포함, 활동 전환마다 짧게 눈맞춤·격려). 그 시점이 도전적 행동 직후와 겹치면 잠깐 미룬다.",
       "교사와 가까운 좌석에 배치하고, 바르게 참여할 때 자연스럽게 관심을 받을 수 있게 한다.",
@@ -1495,7 +1507,7 @@ const INTERVENTION_LIB_SCHOOL = {
     ],
   },
   escape: {
-    hypothesis: (name, beh) => `${name}${K(name,"은","는")} 수업 과제가 어렵거나 길게 느껴질 때 그 상황에서 벗어나기 위해 ${beh}을 보이는 것으로 추정됩니다. 개별 난이도 조정이 어려운 학급 수업 특성상 회피 동기가 커질 수 있습니다.`,
+    hypothesis: (name, beh) => `${name}${K(name,"은","는")} 수업 과제가 어렵거나 길게 느껴질 때 그 상황에서 벗어나기 위해 ${beh}을 보이는 것으로 추정된다. 개별 난이도 조정이 어려운 학급 수업 특성상 회피 동기가 커질 수 있다.`,
     antecedent: [
       "과제를 작은 단위로 나누고, 완료 지점을 시각적으로 표시한다 (예: 체크리스트, '여기까지' 표시).",
       "이 학생에게는 분량·난이도를 사전에 조정한 과제를 준비한다 (수정된 과제, 또래와 다른 양이어도 무방).",
@@ -1516,7 +1528,7 @@ const INTERVENTION_LIB_SCHOOL = {
     ],
   },
   sensory: {
-    hypothesis: (name, beh) => `${name}의 ${beh}은 특정 감각 자극 자체가 주는 만족 때문에 유지되는 것으로 추정됩니다 (자동강화). 주변 사람의 반응과 관계없이 나타나는지 관찰해 이 가설을 확인합니다. 수업 중 자극이 단조롭거나 대기 시간이 길 때 더 나타날 수 있습니다.`,
+    hypothesis: (name, beh) => `${name}의 ${beh}은 특정 감각 자극 자체가 주는 만족 때문에 유지되는 것으로 추정된다 (자동강화). 주변 사람의 반응과 관계없이 나타나는지 관찰해 이 가설을 확인한다. 수업 중 자극이 단조롭거나 대기 시간이 길 때 더 나타날 수 있다.`,
     antecedent: [
       "수업 중 사용할 수 있는 조용한 감각 도구를 허용한다 (예: 피젯토이, 무릎담요, 씹기 목걸이 — 수업에 방해되지 않는 것으로).",
       "대기·전이 시간을 줄이고, 할 일을 명확히 주어 '빈 시간'을 최소화한다.",
@@ -1534,7 +1546,7 @@ const INTERVENTION_LIB_SCHOOL = {
     ],
   },
   tangible: {
-    hypothesis: (name, beh) => `${name}${K(name,"은","는")} 원하는 물건·활동을 얻지 못하거나 순서를 기다려야 할 때 ${beh}을 보이는 것으로 추정됩니다. 학급에서는 교구·컴퓨터 같은 자원을 함께 쓰고 차례를 기다려야 하므로 이런 상황이 자주 생길 수 있습니다.`,
+    hypothesis: (name, beh) => `${name}${K(name,"은","는")} 원하는 물건·활동을 얻지 못하거나 순서를 기다려야 할 때 ${beh}을 보이는 것으로 추정된다. 학급에서는 교구·컴퓨터 같은 자원을 함께 쓰고 차례를 기다려야 하므로 이런 상황이 자주 생길 수 있다.`,
     antecedent: [
       "차례·이용 규칙을 시각적으로 명확히 안내한다 (예: 순서표, 타이머, '누구 차례일까?' 차례 표시등).",
       "전이(활동 종료) 전에 예고하고, 다음 이용 시점을 알려 준다.",
@@ -1552,7 +1564,7 @@ const INTERVENTION_LIB_SCHOOL = {
     ],
   },
   physical: {
-    hypothesis: (name, beh) => `${name}의 ${beh}은 신체적 불편·통증 등 내부의 고통에서 벗어나기 위한 것으로 추정됩니다 (자동 부적강화). 컨디션이 나쁜 날 늘어나는지, 특정 신체 부위와 관련되는지 관찰해 이 가설을 확인합니다.`,
+    hypothesis: (name, beh) => `${name}의 ${beh}은 신체적 불편·통증 등 내부의 고통에서 벗어나기 위한 것으로 추정된다 (자동 부적강화). 컨디션이 나쁜 날 늘어나는지, 특정 신체 부위와 관련되는지 관찰해 이 가설을 확인한다.`,
     antecedent: [
       "먼저 보호자에게 진료를 권하고 보건교사와 협력해 의학적 원인(통증·질환·수면·투약) 확인을 돕는다. 확인을 기다리는 동안에도 표현 지도와 환경 조정은 함께 진행한다.",
       "불편이 심해지는 조건(특정 시간대, 식사·수면 상태, 자세, 소음 등)을 관찰·기록해 보호자·보건교사와 공유한다.",
@@ -1759,7 +1771,8 @@ function generateBIP(func, childName, targetBeh, setting, secondaryFuncs = [], f
     })());
   // 2차가 회피일 때: 1차 선호물·감각의 '요청하면 준다'가 과제에서 빠져나가는 통로가 되지 않게 (원장 승인 2026-12-01)
   const escTask = secs.includes("escape");
-  const ownCon = lib.consequence.map((t) => flags.elope || flags.noSoundEx ? t.replace("예: 그 행동으로 생기는 소리·촉감·보이는 자극이 덜 생기도록 환경을 조정한다 — ", "") : t).map((t, i) => escTask && func === "tangible" && i === 1
+  const ownCon = lib.consequence.map((t) => flags.harmful ? t : t.replace("에서 하며, 자해 행동에는 원장 확인 후 적용한다.", "에서 한다.")) // 자해가 아니면 이 단서는 빼기 (원장 승인 2026-12-08)
+    .map((t) => flags.elope || flags.noSoundEx ? t.replace("예: 그 행동으로 생기는 소리·촉감·보이는 자극이 덜 생기도록 환경을 조정한다 — ", "") : t).map((t, i) => escTask && func === "tangible" && i === 1
     ? t + " 다만 과제 중 요청에는 '먼저 ○○, 그다음 △△'로 안내하고 정해진 분량을 마친 뒤 제공한다."
     // 센터 관심 + 공격: 또래가 맞지 않게 (원장 승인 2026-12-06)
     : flags.harmful && !isSchool && /^짝수업·그룹 수업에서는 또래가/.test(t) ? t + " 맞을 위험이 있으면 또래를 먼저 다른 자리로 옮긴다." : t);
@@ -3443,6 +3456,33 @@ function ScaleFillPage({ info }) {
   );
 }
 
+// ── 빈 양식 내려받기 (검단ABA 실제 양식, public/forms) ──────────
+const FORM_FILES = {
+  MAS: [{ label: "엑셀", file: "MAS.xlsx", name: "MAS_동기사정척도.xlsx" }, { label: "PDF", file: "MAS.pdf", name: "MAS_동기사정척도.pdf" }],
+  FAST: [{ label: "PDF", file: "FAST.pdf", name: "FAST_문제행동기능평가.pdf" }],
+  QABF: [{ label: "PDF", file: "QABF.pdf", name: "QABF_행동특성설문.pdf" }],
+};
+function FormDownloadBox({ scaleId }) {
+  const files = FORM_FILES[scaleId];
+  if (!files) return null;
+  const base = (import.meta.env && import.meta.env.BASE_URL) || "/bip-maker/";
+  return (
+    <div style={{ background: "#fff", borderRadius: 12, padding: 14, marginBottom: 10, border: `1px solid ${PKL}` }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+        <span style={{ fontSize: 18 }}>📄</span>
+        <div style={{ flex: 1, minWidth: 140 }}>
+          <div style={{ fontSize: 13, fontWeight: 700, color: PKD }}>빈 양식 내려받기 ({scaleId})</div>
+          <div style={{ fontSize: 11, color: MUTE, marginTop: 2 }}>인쇄해서 쓰시고, 다 채운 뒤 아래에서 사진·PDF로 올리면 자동으로 입력돼요.</div>
+        </div>
+        {files.map((f) => (
+          <a key={f.file} href={`${base}forms/${f.file}`} download={f.name} target="_blank" rel="noopener noreferrer"
+            style={{ ...btnGhost, padding: "6px 12px", fontSize: 12, textDecoration: "none", display: "inline-block" }}>{f.label}</a>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 // ── 외부 작성 링크 생성 박스 ────────────────────
 function ExternalLinkBox({ scale, c }) {
   // 케이스 정보를 토큰에 담아 실제 작동하는 링크 생성
@@ -3790,9 +3830,12 @@ function AssessmentRunner({ scaleId, caseId, childName, target, initialAnswers, 
       {/* 척도 안내 */}
       <div style={{ background: "#FFF9FA", borderRadius: 10, padding: "10px 14px", fontSize: 11.5, color: MUTE, marginBottom: 14, lineHeight: 1.6 }}>
         {scale.scale === "yn" && "각 문항에 예 / 아니오 / 해당 없음으로 답하시면 됩니다."}
-        {scale.scale === "q0123" && "각 상황에서 목표행동이 얼마나 자주 나타나는지 고르시면 됩니다. (X 해당 없음 · 0 전혀 아님 · 1 드물게 · 2 가끔 · 3 자주)"}
-        {scale.scale === "s0to6" && "각 문항에서 목표행동이 얼마나 자주 나타나는지 고르시면 됩니다. (0 전혀 아님 · 1 거의 아님 · 2 드물게 · 3 절반 정도 · 4 대체로 · 5 거의 언제나 · 6 언제나)"}
+        {scale.scale === "q0123" && "각 상황에서 목표행동이 얼마나 자주 나타나는지 고르시면 됩니다. (X 해당 없음 · 0 절대 아님 · 1 드물게 · 2 때때로 · 3 자주)"}
+        {scale.scale === "s0to6" && "각 문항에서 목표행동이 얼마나 자주 나타나는지 고르시면 됩니다. (0 전혀 아님 · 1 거의 아님 · 2 가끔 · 3 중간 정도 · 4 대부분 · 5 거의 · 6 언제나)"}
       </div>
+
+      {/* 빈 양식 내려받기: 종이로 뽑아 줄 때 (원장 승인 2026-12-08) */}
+      <FormDownloadBox scaleId={scaleId} />
 
       {/* 종이 설문 사진 자동입력 */}
       <div style={{ background: "#fff", borderRadius: 12, padding: 14, marginBottom: 14, border: `1.5px dashed ${PK}` }}>
@@ -4500,7 +4543,7 @@ function BIPDocument({ bip, c, agg, onUpdateCase, readOnly = false, isAdmin = fa
         "🤗 이렇게 반응해 주세요",
         ...pc.respond.map((t, i) => `${i + 1}. ${t}`),
         "",
-        "⚠ 안전을 위해 꼭 지켜 주세요",
+        "⚠ 안전을 위해",
         ...parentSafetyFor(bip.setting, bip.flags).map((t, i) => `${i + 1}. ${t}`),
         "",
         "검단ABA언어행동연구소",
@@ -4602,11 +4645,11 @@ ${li(crisisSafetyFor(bip.setting, bip.flags).safety)}
 
 ${showVisualCardsX.length ? `<div class="sec sec-break">
 <div class="secH"><span class="n">6</span><span class="t">시각지원 자료 (인쇄용)</span></div>
-${showVisualCardsX.map((card) => visualCardToHtml(card, esc, "expert")).join("")}
+${cardsWithFootHtml(showVisualCardsX, esc, "expert")}
 </div>` : ""}
 
 ${""}
-<div class="foot">© 검단ABA언어행동연구소 (민다혜). All rights reserved.</div>
+${showVisualCardsX.length ? "" : `<div class="foot">© 검단ABA언어행동연구소 (민다혜). All rights reserved.</div>`}
 </body></html>`;
   };
 
@@ -4649,21 +4692,21 @@ h1{font-size:21px;font-weight:800;color:#3A2C30;margin:0 0 4px;}
 <div class="topbar"></div>
 <div class="brandrow"><img src="${LOGO_PDF_B64}" alt="로고"/><div class="bs">개별화된 데이터 기반 중재 · 언어/행동 통합적 접근</div></div>
 <h1>${esc(nm)} 가정 지원 안내</h1>
-<div class="intro">이 안내는 <b>${esc(nm)} 부모님</b>을 위해 쉽게 풀어 쓴 가정 지원 자료입니다. 집에서 이렇게 도와주시면 ${esc(nm)}에게 큰 힘이 됩니다.</div>
+<div class="intro">${bip.setting === "school" || bip.setting === "pbs" ? "학교" : "센터"}에서 세운 행동지원 계획 가운데 집에서 함께해 주시면 좋은 내용을 정리했습니다.</div>
 <div class="pblock">
   <div class="ph"><span class="pt" style="color:#D4728A">${esc(nm)}${K(nm, "은", "는")} 왜 이런 행동을 할까요?</span></div>
   <div class="pdesc" style="background:#FFF0F3">${esc(pc.why)}</div>
 </div>
-${listBlock("", "미리 예방해요 (이렇게 해보세요)", pc.prevent, "#5C9A72", "#F0F7F1", parentPhotos.prevent)}
+${listBlock("", "미리 예방해요", pc.prevent, "#5C9A72", "#F0F7F1", parentPhotos.prevent)}
 ${listBlock("", "다른 행동을 가르쳐요", pc.teach, "#5B7BB5", "#EEF3FB", parentPhotos.teach)}
 ${listBlock("", "이렇게 반응해 주세요", pc.respond, "#C99A4B", "#FFF6EC", parentPhotos.respond)}
-${listBlock("", "안전을 위해 꼭 지켜 주세요", parentSafetyFor(bip.setting, bip.flags), "#C4557A", "#FFF0F3", null)}
+${listBlock("", "안전을 위해", parentSafetyFor(bip.setting, bip.flags), "#C4557A", "#FFF0F3", null)}
 ${showVisualCards.length ? `<div class="sec-break"></div>
 <div class="pblock"><div class="ph"><span class="pt" style="color:#D4728A">집에서 함께 쓰는 자료</span></div>
 <div style="font-size:12px;color:#9A7A82;margin:-4px 0 12px;">아래 카드를 출력해서 아이와 함께 사용해 보세요.</div>
-${showVisualCards.map((card) => visualCardToHtml(card, esc, "parent")).join("")}
+${cardsWithFootHtml(showVisualCards, esc, "parent")}
 </div>` : ""}
-<div class="foot">© 검단ABA언어행동연구소 (민다혜). All rights reserved.</div>
+${showVisualCards.length ? "" : `<div class="foot">© 검단ABA언어행동연구소 (민다혜). All rights reserved.</div>`}
 </body></html>`;
   };
 
@@ -5859,6 +5902,12 @@ function emojifyHtml(html) {
 
 // 한 줄에 놓인 칸들의 높이를 맞춘다 (그림 크기가 달라도 칸이 들쭉날쭉하지 않게)
 const VC_STYLE = "<style>.vc td{height:1px}.vc td>div:only-child{height:100%;box-sizing:border-box}</style>";
+// 카드 목록 + 저작권 줄: 마지막 카드와 저작권 줄을 한 덩어리로 묶어, 저작권 줄만 다음 장으로 넘어가 빈 장이 생기지 않게 한다 (원장 승인 2026-12-08)
+const PRINT_FOOT = `<div class="foot" style="margin-top:18px">${"© 검단ABA언어행동연구소 (민다혜). All rights reserved."}</div>`;
+function cardsWithFootHtml(cards, esc, noteMode) {
+  const html = cards.map((card) => visualCardToHtml(card, esc, noteMode));
+  return html.slice(0, -1).join("") + `<div style="break-inside:avoid;page-break-inside:avoid;">${html[html.length - 1] || ""}${PRINT_FOOT}</div>`;
+}
 function visualCardToHtml(card, esc, noteMode) {
   const note = noteMode === "parent" ? card.use : noteMode === "expert" ? card.useX : null;
   return `<div class="vc">${VC_STYLE}${emojifyHtml(visualCardToHtmlRaw(card, esc))}${note ? `<div style="font-size:12px;color:#6B5A5F;line-height:1.6;margin:-4px 4px 10px;padding:6px 10px;background:#FFF8F0;border-radius:8px;break-inside:avoid;">▸ ${esc(note)}</div>` : ""}</div>`;
@@ -7270,16 +7319,17 @@ function ParentView({ school = false, flags = null, reviewBase = null, content, 
   return (
     <div>
       <div style={{ fontSize: 12.5, color: MUTE, marginBottom: 16, lineHeight: 1.6, background: "#FFF9FA", borderRadius: 10, padding: "10px 12px" }}>
-        이 내용은 <b>{nm} 부모님</b>을 위해 쉽게 풀어 쓴 가정 지원 안내입니다. 집에서 이렇게 도와주시면 큰 힘이 됩니다.
+        {/* 소개 문장: 담백하게 (원장 결정 2026-12-08) */}
+        {school ? "학교" : "센터"}에서 세운 행동지원 계획 가운데 집에서 함께해 주시면 좋은 내용을 정리했습니다.
       </div>
       {/* 칸 묶음은 부품이 아니라 함수로 불러 씀: 글자를 칠 때마다 입력칸이 새로 그려져 닫히던 문제 방지 */}
       {Block({ title: `${nm}${K(nm, "은", "는")} 왜 이런 행동을 할까요?`, desc: content.why, bg: "#FFF0F3", accent: PKD })}
-      {Block({ title: "미리 예방해요 (이렇게 해보세요)", items: content.prevent, bg: "#F0F7F1", accent: "#5C9A72", secKey: "prevent" })}
+      {Block({ title: "미리 예방해요", items: content.prevent, bg: "#F0F7F1", accent: "#5C9A72", secKey: "prevent" })}
       {Block({ title: "다른 행동을 가르쳐요", items: content.teach, bg: "#EEF3FB", accent: "#5B7BB5", secKey: "teach" })}
       {Block({ title: "이렇게 반응해 주세요", items: content.respond, bg: "#FFF6EC", accent: "#C99A4B", secKey: "respond" })}
       {/* 안전 안내: 고정 문구 (편집·AI 대상 아님) */}
       <div style={{ marginBottom: 18 }}>
-        <div style={{ fontWeight: 800, fontSize: 15, color: "#C4557A", marginBottom: 10 }}>안전을 위해 꼭 지켜 주세요</div>
+        <div style={{ fontWeight: 800, fontSize: 15, color: "#C4557A", marginBottom: 10 }}>안전을 위해</div>
         {editing && <div style={{ fontSize: 11.5, color: MUTE, marginBottom: 8 }}>이 칸은 고정 문구라 고칠 수 없어요.</div>}
         <div style={{ display: "grid", gap: 8 }}>
           {parentSafetyFor(school ? "school" : "center", flags).map((t, i) => (
