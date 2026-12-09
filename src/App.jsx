@@ -1046,7 +1046,7 @@ const SIB_KIND_SAFETY = {
 };
 function sibKindOf(text) {
   const t = String(text || "");
-  const head = /((머리|이마|뒤통수)[^.,]{0,12}(박|부딪|찧|때리|때림|치|쳐)|헤드\s*뱅|(벽|바닥|책상|문)에\s*(머리|이마))/.test(t);
+  const head = /((머리|이마|뒤통수)[^.,]{0,12}(박|부딪|찧|때리|때림|치|쳐|쿵)|헤드\s*뱅|(벽|바닥|책상|문)에\s*(머리|이마))/.test(t);
   const other = new RegExp(PERSON).test(t); // 남을 무는 경우 등은 종류를 정하지 않음
   const bite = !other && /((손|손등|손가락|손목|팔|팔뚝|입술)[^.,]{0,10}(깨물|깨묾|물어|물기|물음|무는|문다|뜯)|(손|손등|손가락|주먹|팔)\S*\s*(을|를)?\s*입에\s*넣)/.test(t);
   const ear = /귀(?!찮)[^.,]{0,12}(때리|때림|치|쳐|두드)/.test(t);
@@ -1849,7 +1849,9 @@ const HARM_V_END = "(?=$|[^가-힣])";
 const HARM_OBJ_RE = new RegExp("(^|[^가-힣])(" + PERSON.slice(1, -1) + "|" + BODY.slice(1, -1) + "|머리카락)(들)?(을|를|에게|한테|도)?\\s+([가-힣]+\\s+)?(세게\\s*|툭\\s*|쿵쿵\\s*)?(쳤|쳐(?!다)|침(?!\\s*(묻|흘|뱉|닦|이|을|범|착|묵|대))" + HARM_V_END + "|치기|치고|친다|밀었|민다|밀쳐|찬다|찼다|찼어|조르|조름|졸라|박았|박는|박고|부딪|묾|물려|꺾)");
 // 묻기·찌르기는 사람을 향하거나(친구를 물었다) 눈을 찌를 때만 (질문을 물었다·찰흙 찌르기는 아님)
 const HARM_PERSON_RE = new RegExp("(^|[^가-힣])" + PERSON + "(들)?((을|를)\\s*([가-힣]+\\s+)?|\\s+(" + BODY.slice(1, -1) + "|머리카락|옷|정강이|종아리)(을|를|도)?\\s*|\\s+)(물었|찌르|찌름|찔러|찔렀|밟|밀어(?!\\s*주)|밀기|밀고|밀쳐|꺾|넘어뜨|잡아당(?!기며|기면서|겨\\s*가|기고\\s*가)|발로\\s*(참|찼)|참" + HARM_V_END + ")|(^|[^가-힣])(눈|눈알)\\s*(을|를)?\\s*(찌르|찌름|찔러|찔렀|누르|누름)");
-const harmText = (t) => HARM_RE.test(t) || HARM_OBJ_RE.test(t) || HARM_PERSON_RE.test(t);
+// '머리 쿵쿵'처럼 줄여 쓴 표현도 다칠 수 있는 행동으로 본다 (2026-12-09 흐트러진 표현 점검)
+const HARM_EXTRA_RE = /(머리|이마)[^.,]{0,8}쿵/;
+const harmText = (t0) => { const t = String(t0 || "").replace(/엎질|엎지르/g, "쏟"); return HARM_RE.test(t) || HARM_OBJ_RE.test(t) || HARM_PERSON_RE.test(t) || HARM_EXTRA_RE.test(t); }; // '물 엎지르기'는 다치게 하는 행동이 아님
 const OTHERS_BODY = new RegExp("(^|[^가-힣])" + PERSON + "(들)?(의)?[ \\t]*$");
 // 자해 단서 바로 앞 낱말이 이름·사람·물건처럼 보이면(예: 할머니 손등, 인형 머리, 엄마 얼굴에 머리를) 자기 몸으로 확정하지 않는다
 const SELF_PREV_OK = /^(왼쪽|오른쪽|양쪽|한쪽|두|양|자기|자신|스스로|혼자|계속|자꾸|세게|쿵쿵|심하게|가끔|자주|또|다시)$|(은|는|이|가|면|고|서|며|도|로|에|에서|때|중|게|면서|다가|해도)$/;
@@ -1909,7 +1911,7 @@ function harmKinds(texts, spit, boxes) {
   });
   if (selfBox) return otherAggr ? both : { sib: true, aggr: false };
   if (!aggrBox) { // 체크가 없을 때: 자기 몸이 분명하거나 남·물건이 분명할 때만 나눈다 ('팔 깨물기'처럼 누구 몸인지 모르면 둘 다)
-    const clearSelf = /(자기|자신|스스로|본인|자해|헤드\s*뱅)|(머리|이마)[^.,]{0,6}(박|부딪|찧)/.test(all);
+    const clearSelf = /(자기|자신|스스로|본인|자해|헤드\s*뱅)|(^|[^가-힣])지\s+(머리|얼굴|뺨|손|팔)|(머리|이마)[^.,]{0,6}(박|부딪|찧|쿵)|(손등|손가락|입술|팔뚝)[^.,]{0,6}(깨물|깨뭄|깨묾|물어|뜯|긁)/.test(all);
     if (otherAggr && !ownSelf) return { sib: false, aggr: true };
     if (ownSelf && !otherAggr && clearSelf) return { sib: true, aggr: false };
     return both;
@@ -1918,13 +1920,13 @@ function harmKinds(texts, spit, boxes) {
 }
 // 물건을 빼앗거나 가져가는 행동이 있을 때만 '가져간 물건 돌려받기' 문장을 넣는다 (원장 승인 2026-12-06)
 // 옷 벗기, 자리 이탈(교실 밖이 아닌 자리 뜨기), 소리가 나는 행동 (원장 승인 2026-12-07)
-const UNDRESS_RE = /(옷\s*(을\s*)?벗|탈의|바지\s*(를\s*)?내리|기저귀\s*(를\s*)?(빼|벗))/;
-const SEAT_RE = /(자리\s*이탈|자리\s*(를\s*)?(뜨|떠|벗어나|비우)|자리에서\s*일어나|돌아다니|착석\s*거부)/;
+const UNDRESS_RE = /(옷\s*(을\s*)?(다\s*)?벗|탈의|바지\s*(를\s*)?내(리|림|려|린)|팬티\s*(를\s*)?(벗|내)|기저귀\s*(를\s*)?(빼|벗))/; // 흐트러진 표현 보강 (2026-12-09)
+const SEAT_RE = /(자리\s*이탈|자리\s*(를\s*)?(뜨|떠|벗어나|벗어남|비우)|자리에서\s*(일어나|벗어나|벗어남)|돌아다(니|님|녀)|착석\s*거부|못\s*앉아)/;
 const SOUND_RE = /(소리|두드|박수|흥얼|혼잣말|노래|발\s*구르|책상\s*치|문\s*(을\s*)?(쾅|세게)|박기|박음|부딪|소음|괴성|비명|쳐다|흔들|빛|돌리|회전|문지르|비비|긁|만지)/; // 소리·보이는 자극·만지는 자극 (그 밖이면 예시를 뺀다)
 // 빼앗은 것이 음식이면 돌려받기 대신 '입에 넣은 건 두고 남은 것만 치우기' (원장 결정 2026-12-07)
-const FOOD_RE = /(간식(?!\s*시간)|음식|과자|사탕|젤리|빵|밥(?!\s*(시간|그릇|먹을\s*때))|반찬|먹을\s*것|(뺏|빼앗|가로채|낚아채|집)[어아]?\s*먹|(가져|집어\s*)가서?\s*먹)/;
-const GRAB_RE = /(빼앗|뺏|가져가|가져감|가로채|낚아채|훔치|집어 ?가|집어\s*먹)/;
-const ELOPE_RE = /(뛰쳐|뛰어나|도망|도주|가출|무단 ?이탈|밖으로 (뛰|나가|나감)|교실(을|에서)? ?(밖으로 )?(나감|나가|이탈)|복도로 (나감|나가|뛰))/;
+const FOOD_RE = /(간식(?!\s*시간)|음식|과자|사탕|젤리|빵|우유|주스|음료|밥(?!\s*(시간|그릇|먹을\s*때))|반찬|먹을\s*것|(뺏|빼앗|훔쳐)[어아]?\s*마(시|심|셔)|(뺏|빼앗|가로채|낚아채|집)[어아]?\s*먹|(가져|집어\s*)가서?\s*먹)/;
+const GRAB_RE = /(빼앗|뺏|가져가|가져감|가로채|낚아채|훔치|훔쳐|훔침|집어 ?가|집어\s*먹)/;
+const ELOPE_RE = /(뛰쳐|뛰어나|도망|도주|가출|탈출|무단 ?이탈|밖으로 (뛰|나가|나감|달려)|밖(에)? ?(뛰어|나감|나가버|달려)|교실(을|에서)? ?(밖으로 |밖 )?(나감|나가|이탈)|복도로 (나감|나가|뛰)|문\s*(을\s*)?열고\s*(나가|나감)|현관(으로|을|에서)?\s*(뛰|나가|나감|달려)|(찻길|도로|차도)(로|에)\s*(뛰|나가|나감|달려)|수업\s*중\s*(에\s*)?나(가|감))/;
 function generateBIP(func, childName, targetBeh, setting, secondaryFuncs = [], flags = {}) {
   const libs = setting === "pbs" ? INTERVENTION_LIB_SCHOOL : INTERVENTION_LIB;
   const lib = libs[func];
@@ -4283,7 +4285,7 @@ function BIPSection({ c, assessments, onUpdateCase, readOnly = false, isAdmin = 
     ...(() => { const k = harmKinds([...coreText, ...heavyRecs], spitAtPerson([...coreText, ...heavyRecs]), (c.assessments || []).flatMap((a) => a.preInfo ? (Array.isArray(a.preInfo.behaviors) ? a.preInfo.behaviors : [a.preInfo.behaviors]) : []).filter(Boolean).map(String)); return { sib: k.sib, aggr: k.aggr }; })(),
     elope: ELOPE_RE.test(behText),
     sibKind: sibKindOf([...coreText, ...heavyRecs].join(" . ")),
-    dropDown: /(드러눕|드러누|드러누워|바닥에\s*(눕|누워|누움|드러))/.test(coreText.join(" ")), // 바닥에 드러눕기 (2026-12-09)
+    dropDown: /(드러눕|드러누|드러누워|바닥에\s*(눕|누워|누움|드러)|누워서\s*(안\s*일어|버티|버팀))/.test(coreText.join(" ")), // 바닥에 드러눕기 (2026-12-09)
     older: (() => { const a = String(c.age || "") + " " + String(ageOf(c) || ""); const m = a.match(/(\d+)\s*세/) || a.match(/^\s*(\d+)/); return (m && +m[1] >= 7) || /(초|중|고)\s*\d|초등|중학|고등/.test(a); })(), // 학령기 이상 (2026-12-08)
     grab: GRAB_RE.test(behText),
     // 빼앗기와 음식이 같은 행동 글 하나에 함께 있을 때만 (다른 기록의 '간식 시간' 등에 걸리지 않게)
@@ -4304,10 +4306,10 @@ function BIPSection({ c, assessments, onUpdateCase, readOnly = false, isAdmin = 
     oral: /입|씹|빨(기|아|고)|깨물|물어|물기|핥/.test([c.target, c.behaviorDetail].filter(Boolean).join(" ")),
     // 어른을 향한 공격, 던지기·엎기, 찢기 (나4·나5, 2026-12-09)
     adultAggr: /(선생님|교사|치료사|엄마|아빠|부모|어른|보조\s*인력)[^,.]{0,12}(때리|밀|치기|치고|꼬집|할퀴|물기|물어|발로|차기|차고|침)/.test([c.target, c.behaviorDetail].filter(Boolean).join(" ")),
-    throwObj: /(던지|엎|뒤집|부수|넘어뜨)/.test([c.target, c.behaviorDetail].filter(Boolean).join(" ")),
+    throwObj: /(던지|엎(?!질|지르)|뒤집|부수|넘어뜨)/.test([c.target, c.behaviorDetail].filter(Boolean).join(" ")),
     tear: /찢/.test([c.target, c.behaviorDetail].filter(Boolean).join(" ")),
     vocal: /혼잣말|중얼|흥얼|소리\s*(반복|내기|를 내)|소리를 반복/.test([c.target, c.behaviorDetail].filter(Boolean).join(" ")),
-    shout: /소리\s*(를\s*)?(지르|질러|질렀)|고함|소리치/.test([c.target, c.behaviorDetail].filter(Boolean).join(" ")),
+    shout: /소리\s*(를\s*)?(막\s*)?(지르|지름|질러|질렀)|고함|소리치|괴성|비명|고래고래/.test([c.target, c.behaviorDetail].filter(Boolean).join(" ")),
   };
   const bip = generateBIP(activeFunc, c.name, c.target, c.type, secondaryFuncs, bipFlags);
   // 점수 추천과 다른 기능을 2차로 고른 경우에만 문서에 '직접 선택'으로 적는다
