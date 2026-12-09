@@ -1327,8 +1327,7 @@ function parentBipFor(func, setting, secondaryFuncs = [], flags = null) {
     // 기능별 단서를 맨 위 안전 문장 하나에 합친다 (원장 승인 2026-12-01)
     : (() => {
         const escOn = func === "escape" || secs.includes("escape");
-        const objOn = fl.grab && ((func === "tangible" && secs.includes("attention")) || (func === "attention" && secs.includes("tangible")));
-        const parts = [escOn && "하던 일을 이어서 하게 할지", objOn && !fl.food && "가져간 물건을 어떻게 돌려받을지"].filter(Boolean);
+        const parts = [escOn && "하던 일을 이어서 하게 할지"].filter(Boolean); // 물건 돌려받기는 아래 항목에서 따로 말하므로 되풀이하지 않음 (2026-12-09)
         return "다치게 하는 행동이 나오면 다른 방법보다 먼저 아이와 주변 사람의 안전을 지켜 주시고, "
           + (parts.length ? parts.join("와 ") + "를 포함한 대응은 " : "어떻게 대응할지는 ") + "다음 상담 때 센터와 함께 정하시면 됩니다."
           ; // 나3: '정하기 전까지는 …' 문장은 뺀다 — 안전 먼저, 대응은 상담 때 정함 (원장 결정 2026-12-09)
