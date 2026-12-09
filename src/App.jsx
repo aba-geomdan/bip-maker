@@ -544,6 +544,7 @@ const TEEN_SWAP = [
   ["(예: 타이머, '지금-다음' 카드)", "(예: 타이머, 하루 일정표, 사용 시간 기록표)"],
   ["'지금은 안 되지만 이따가 가능'을 이해하도록 시각 지원과 함께 지도한다 (지금-다음 전략).", "'지금은 안 되지만 이따가 가능'을 이해하도록 일정표·타이머로 사용 시간을 보여 주며 지도한다 (지금-다음 전략)."],
   ["\"양치 먼저 할까, 옷 먼저 입을까?\"", "\"숙제 먼저 할까, 정리 먼저 할까?\""],
+  ["\"5분 뒤에 정리할 거야, 이따 또 할 수 있어\"", "\"5분 뒤에 휴대폰 내려놓자, 숙제 끝나면 다시 쓰자\""], // 중·고등학생 말투 (2026-12-09)
   ["그림이나 순서표로 보여 주시는 편이 좋습니다", "할 일 목록이나 순서표로 보여 주시는 편이 좋습니다"],
   ["\"이거 끝나면 좋아하는 놀이를 하자\"", "\"이거 끝나면 좋아하는 활동을 하자\""],
   ["\"쉬고 싶어요\", \"도와주세요\"를 말이나 카드로", "\"잠깐 쉬어도 돼요?\", \"도와주세요\"처럼 말로"],
@@ -566,7 +567,7 @@ const TEEN_SWAP = [
   ["관심이 필요할 때 적절히 요청하는 방법을 가르친다 (예: 관심 요청 카드를 책상에 붙이기, 손 들기, 정해진 신호).", "관심이 필요할 때 적절히 요청하는 방법을 가르친다 (예: 미리 정해 둔 신호를 보내면 교사가 눈맞춤·끄덕임으로 바로 응답하고, 긴 이야기는 쉬는 시간이나 수업 뒤에 나누기)."],
   ["아이가 얌전히 잘 있을 때 먼저 다가가 관심을 주시는 편이 좋습니다. 문제행동이 나오기 전에 미리, 자주(예: 5~10분마다) \"잘하고 있구나\" 하고 눈을 맞추며 칭찬하시면 됩니다. 다만 문제행동을 한 바로 뒤라면 잠깐 미루셨다가 하시면 됩니다.", "아이가 문제없이 지낼 때 먼저 말을 걸어 주시는 편이 좋습니다. 문제행동이 나오기 전에 자주 관심을 보이고, 잘한 일은 짧게라도 알아봐 주시면 됩니다. 다만 문제행동을 한 바로 뒤라면 잠깐 미루셨다가 하시면 됩니다."],
   ["관심을 언제 받을 수 있는지 미리 알려 주시면, 아이가 안심하고 기다릴 수 있습니다. 예를 들어 \"이거 다 하면 안아 줄게\"처럼 예고하시면 됩니다.", "관심을 언제 받을 수 있는지 미리 알려 주시면 기다리기가 쉬워집니다. 예를 들어 \"이것만 끝내고 이야기하자\"처럼 말씀하시면 됩니다."],
-  ["잘하는 순간을 놓치지 않고 바로 말해 주시는 것이 중요한데, \"혼자서 신발을 신었구나\", \"동생에게 양보했구나\"처럼 구체적으로 칭찬해 주시는 것이 적절합니다.", "잘한 일을 놓치지 않고 바로 말해 주시는 것이 중요한데, \"숙제를 먼저 끝냈구나\"처럼 구체적으로 인정해 주시는 것이 적절합니다."],
+  ["잘하는 순간을 놓치지 않고 바로 말해 주시는 것이 중요한데, \"혼자서 신발을 신었구나\", \"장난감을 제자리에 두었구나\"처럼 구체적으로 칭찬해 주시는 것이 적절합니다.", "잘한 일을 놓치지 않고 바로 말해 주시는 것이 중요한데, \"숙제를 먼저 끝냈구나\"처럼 구체적으로 인정해 주시는 것이 적절합니다."],
   ["관심이 필요할 때 적절히 표현하는 방법을 가르치시는 편이 좋습니다. 예를 들어 손 들기, \"봐 주세요\"라고 말하기, '봐 주세요' 카드 건네기 같은 방법이 있습니다.", "관심이 필요할 때 \"잠깐 이야기할 수 있어요?\"처럼 말로 요청하는 방법을 알려 주시면 됩니다."],
   ["원하는 것을 적절히 요청하는 방법을 가르친다 (기능적 의사소통 훈련, FCT). 예: 그림 교환(PECS), '주세요' 말하기, 요청 카드.", "원하는 것을 적절히 요청하는 방법을 가르친다 (기능적 의사소통 훈련, FCT). 예: 말로 요청하기, 언제 쓸 수 있는지 물어보기."],
   ["원하는 것을 적절히 표현하는 방법을 가르치시면 됩니다. 예를 들어 그림 카드 건네기, \"주세요\"라고 말하기, 손으로 가리키기 같은 방법이 있습니다.", "원하는 것을 적절히 요청하는 방법을 알려 주시면 됩니다. 예를 들어 \"언제 할 수 있어요?\"처럼 말로 묻고 요청하는 방법이 있습니다."],
@@ -579,7 +580,8 @@ function isTeenAge(age) {
   return !!(m && Number(m[1]) >= 13);
 }
 const COMPOUND_SURNAMES = ["황보", "남궁", "제갈", "선우", "독고", "사공", "서문", "동방"];
-function displayName(fullName) {
+// teen: 중·고등학생은 '세린이'가 아니라 '세린'으로 부른다 (2026-12-09)
+function displayName(fullName, teen = false) {
   const raw = (fullName || "").trim();
   if (!raw) return "아동";
   // 전부 한글 음절인 이름만 성 떼기 대상 (영문·숫자 섞이면 원본 유지)
@@ -589,11 +591,11 @@ function displayName(fullName) {
   // 4글자이고 앞 두 글자가 두 글자 성(황보·남궁·제갈·선우·독고·사공·서문·동방)이면 성을 뗀다 (황보다인 → 다인이)
   if (raw.length === 4 && COMPOUND_SURNAMES.includes(raw.slice(0, 2))) {
     const g = raw.slice(2);
-    return hasJongseong(g) ? g + "이" : g;
+    return hasJongseong(g) && !teen ? g + "이" : g;
   }
   if (raw.length !== 3) return raw;
   const given = raw.slice(1);
-  return hasJongseong(given) ? given + "이" : given;
+  return hasJongseong(given) && !teen ? given + "이" : given;
 }
 
 // 외부 링크용 이름: 성만 떼고 '이'는 붙이지 않음 (김주현 → 주현, "주현 아동"처럼 자연스럽게)
@@ -950,21 +952,20 @@ const FUNC_HYPOTHESIS_SHORT = {
   escape: "비선호 활동·요구에서 벗어나려는 동기",
   sensory: "특정 감각 자극 자체가 주는 만족을 추구하는 동기",
   tangible: "원하는 물건·활동을 얻으려는 동기",
-  physical: "신체적 불편·통증에서 벗어나려는 동기(의학적 원인 우선 확인)",
+  physical: "아프거나 불편한 상태에서 벗어나려는 동기(의학적 원인 우선 확인)",
 };
 
 // 행동의 의미 서술 (임상적 재해석)
-function FUNC_MEANING(func, name, target, setting) {
-  const who = displayName(name);
+function FUNC_MEANING(func, name, target, setting, teen = false) {
+  const who = displayName(name, teen);
   const base = {
     attention: `${who}의 도전적 행동은 "나에게 관심을 주세요"라는 의사를 적절한 방식으로 전달하지 못해 대신 쓰게 된, 학습된 의사소통 수단으로 보인다.`,
     escape: `${who}의 도전적 행동은 "이 활동을 하고 싶지 않다"는 거절·회피 의사를 적절한 방식으로 전달하지 못해 대신 쓰게 된, 학습된 의사소통 수단으로 보인다.`,
     sensory: `${who}의 도전적 행동은 행동 자체가 주는 감각으로 유지되는 것으로 보여, 비슷한 감각을 주는 대체 활동으로 바꿔 주는 것이 중심이 된다.`,
     tangible: `${who}의 도전적 행동은 "그것을 갖고 싶다·하고 싶다"는 요구를 적절한 방식으로 전달하지 못해 대신 쓰게 된, 학습된 의사소통 수단으로 보인다.`,
   };
-  if (func === "physical") {
-    return `${who}의 도전적 행동은 감각 추구(자기자극)보다는 통증·불편에 대한 반응일 수 있으므로, 의학적 원인 확인이 먼저 필요하다.`;
-  }
+  // 감각·통증은 주 기능 상자와 같은 말이 되므로 따로 쓰지 않는다 (2026-12-09)
+  if (func === "physical" || func === "sensory") return "";
   return base[func] || base.escape; // 끝의 상투 문장은 뺌 (원장 결정 2026-12-08)
 }
 
@@ -974,7 +975,7 @@ function FUNC_MEANING(func, name, target, setting) {
 const CRISIS_SAFETY = {
   center: {
     crisis: [
-      "표적행동이 평소 강도로 나타나면 4번 계획을 따르고, 상처가 나거나 다른 사람이 다칠 위험이 클 때, 또는 강도 '중도(심함)'에 해당하는 행동이 나타날 때만 아래 절차를 따른다.", // 원장 결정 2026-12-08
+      "표적행동이 평소 강도로 나타나면 4번 계획을 따르고, 상처가 나거나 다른 사람이 다칠 위험이 클 때만 아래 절차를 따른다.", // 원장 결정 2026-12-08
       // 2026-12-02 검토(행동중재위원 2명): 공격이 있을 때 다른 아동 대피가 늦어지지 않게 둘째 항목으로
       "같은 공간의 다른 아동을 안전한 곳으로 옮기고, 혼자 대응하지 않고 다른 치료사를 부른다.",
       "주변의 위험한 물건을 치우고, 공격·던지기가 있으면 아동과 거리를 확보하며, 자해가 있으면 아래 안전 수칙의 '자해가 있을 때' 방법으로 보호한다. 자해와 공격이 함께 있으면 다른 치료사가 올 때까지 혼자 다가가지 않으며, 기다리는 동안에는 쿠션·매트를 밀어 주는 등 거리를 둔 채 보호하고, 함께 다가갈 때는 쿠션 등을 몸 앞에 들어 자신을 보호하고, 머리를 부딪치는 자해이면 그쪽(바닥·벽)에 쿠션·매트를 대어 준다. 요구·지시를 멈추고 짧고 낮은 목소리로 안내한다. 신체 개입 여부는 미리 정한 대로 한다. 진정된 뒤에는 중단했던 요구가 있었다면 미리 정해 둔 최소 분량으로 다시 제시해 위기 대응이 요구 회피가 되지 않게 한다. 다만 통증·신체 불편이 의심되면 다시 제시하지 않고 원인 확인을 우선한다.",
@@ -989,7 +990,7 @@ const CRISIS_SAFETY = {
   },
   school: {
     crisis: [
-      "표적행동이 평소 강도로 나타나면 4번 계획을 따르고, 상처가 나거나 다른 사람이 다칠 위험이 클 때, 또는 강도 '중도(심함)'에 해당하는 행동이 나타날 때만 아래 절차를 따른다.", // 원장 결정 2026-12-08
+      "표적행동이 평소 강도로 나타나면 4번 계획을 따르고, 상처가 나거나 다른 사람이 다칠 위험이 클 때만 아래 절차를 따른다.", // 원장 결정 2026-12-08
       // 2026-12-01 원장 승인: 학교에서 급할 때 읽기 쉽게 ① 즉시 안전 ② 사람·신체 개입 ③ 진정 후 로 나눔
       // 2026-12-02 검토(행동중재위원 2명): 또래 이동을 둘째 항목으로
       "또래를 교실 안의 떨어진 자리로 옮기고, 다른 공간으로 옮겨야 하면 담임이 아닌 다른 교직원이 인솔하며, 출입문은 닫아 둔다.",
@@ -1002,7 +1003,7 @@ const CRISIS_SAFETY = {
     safety: [
       "소거 절차를 쓸 때: 소거 초기에는 행동이 일시적으로 심해질 수 있으므로, 자해·공격·던지기가 있는 경우에는 소거를 단독으로 쓰지 않고 PBS 자문위원과 적용 여부를 먼저 정한다. 행동이 위험 수준으로 올라가면 위기 대처 절차를 따른다.",
       "자해가 있을 때: 행동이 일어나는 동안에는 몸을 붙잡지 않는 범위에서 쿠션 등을 대어 머리와 몸을 보호하고, 진정된 뒤 상처 여부를 확인하고 필요하면 응급처치하며, 보건교사에게 확인을 요청한다. 머리를 세게 부딪친 뒤 토하거나 평소보다 처지고 졸려 하거나 경련·의식 변화가 보이거나, 상처가 깊거나 피가 멈추지 않으면 즉시 119에 연락한다. 상처가 나면 당일 보호자에게 알리고, 반복되면 의료 확인을 권한다. 감각 소거·차단 같은 절차는 PBS 자문위원 확인 후에만 적용한다.",
-      "공격·던지기가 있을 때: 또래를 먼저 보호한다. 던질 수 있는 물건을 손 닿지 않는 곳에 두고 다른 사람과 거리를 확보한다. 행동 뒤의 대응은 4번 계획을 따르되, 신체 개입은 PBS 자문위원과 정한 방법을 따른다.",
+      "공격·던지기가 있을 때: 던질 수 있는 물건을 손 닿지 않는 곳에 두고 다른 사람과 거리를 확보한다. 행동 뒤의 대응은 4번 계획을 따르되, 신체 개입은 PBS 자문위원과 정한 방법을 따른다.",
     ],
   },
   parent: [
@@ -1013,8 +1014,8 @@ const CRISIS_SAFETY = {
 };
 // 뛰쳐나가기(이탈)가 표적행동이면 안전 수칙에 이탈 항목을 더한다 (flags.elope)
 const ELOPE_SAFETY = {
-  center: "뛰쳐나가기(이탈)가 있을 때: 거리를 두기보다 담당 치료사가 시야에서 놓치지 않게 따라가고 남은 아동은 다른 직원이 맡으며, 출입문 관리와 하원·이동 때의 동선·인솔을 미리 정한다. 센터 밖으로 나가거나 시야에서 놓치면 즉시 원장과 보호자에게 알리고, 센터 밖으로 나간 것을 봤거나 센터 안에서 바로 찾지 못하면 한 사람은 물가·찻길·주차장부터 찾고 동시에 다른 사람이 112에 신고한다.",
-  school: "뛰쳐나가기(이탈)가 있을 때: 거리를 두기보다 미리 정한 지원 인력이 시야에서 놓치지 않게 따라가고 담임은 학급에 남아 즉시 연락하며, 출입문 관리와 이동 시간의 동선·인솔을 미리 정한다. 지원 인력이 곧바로 오지 못할 때 누가 따라갈지(예: 옆 반 교사가 학급을 맡는 방식)도 미리 정한다. 시야에서 놓치거나 학교 밖으로 나가면 바로 관리자·보호자에게 알리고 학교 위기 대응 절차를 따르며, 학교 밖으로 나간 것을 봤거나 학교 안에서 바로 찾지 못하면 한 사람은 물가·찻길·주차장부터 찾고 동시에 다른 사람이 112에 신고한다.",
+  center: "뛰쳐나가기(이탈)가 있을 때: 담당 치료사가 따라가는 동안 남은 아동은 다른 직원이 맡으며, 출입문 관리와 하원·이동 때의 동선·인솔을 미리 정한다. 센터 밖으로 나가거나 시야에서 놓치면 즉시 원장과 보호자에게 알리고, 센터 밖으로 나간 것을 봤거나 센터 안에서 바로 찾지 못하면 한 사람은 물가·찻길·주차장부터 찾고 동시에 다른 사람이 112에 신고한다.",
+  school: "뛰쳐나가기(이탈)가 있을 때: 미리 정한 지원 인력이 따라가는 동안 담임은 학급에 남아 즉시 연락하며, 출입문 관리와 이동 시간의 동선·인솔을 미리 정한다. 지원 인력이 곧바로 오지 못할 때 누가 따라갈지(예: 옆 반 교사가 학급을 맡는 방식)도 미리 정한다. 시야에서 놓치거나 학교 밖으로 나가면 바로 관리자·보호자에게 알리고 학교 위기 대응 절차를 따르며, 학교 밖으로 나간 것을 봤거나 학교 안에서 바로 찾지 못하면 한 사람은 물가·찻길·주차장부터 찾고 동시에 다른 사람이 112에 신고한다.",
   // 관심 기능이 있으면 따라가는 것 자체가 관심이 되지 않게 (원장 승인 2026-12-01)
   attn: "관심 기능이 있으므로, 따라갈 때는 말·눈맞춤·표정 반응을 최소화하고 데려온 뒤에는 짧고 담담하게 하던 활동으로 이끈다. 계단·차도·출입문 밖처럼 다칠 수 있는 곳으로 향하면 반응을 줄이기보다 먼저 불러 멈추게 한다.",
   // 회피 기능이 있으면 이탈이 과제 회피 수단이 되지 않게 (원장 승인 2026-12-01)
@@ -1064,7 +1065,11 @@ function crisisSafetyFor(setting, flags) {
   const sibEscPain = false; // 2026-12-09: 통증 징후 기준으로 바꿔 위기 칸 원래 문장(통증 의심 시 다시 제시 안 함)과 같아짐
   // 센터는 앞 문장의 '미리 정해 둔 최소 분량'과 겹치므로 붙이지 않음, 학교는 정하는 사람만 덧붙임 (2026-12-08)
   const harmRe = " 다시 제시하는 방식은 PBS 자문위원과 정한 대로 한다.";
-  if (f.harmful && !f.noExt && school && !sibEscPain) crisis = crisis.map((t) => /다시 제시/.test(t) ? t + harmRe : t);
+  if (f.harmful && !f.noExt && school && !sibEscPain && f.esc) crisis = crisis.map((t) => /다시 제시/.test(t) ? t + harmRe : t);
+  // 회피 기능이 없으면 '요구를 다시 제시해 요구 회피가 되지 않게'는 맞지 않으므로 바꾼다 (2026-12-09)
+  if (flags && !f.esc) crisis = crisis.map((t) => t
+    .replace(/진정된 뒤에는 중단했던 요구가[^.]*\. 다만 통증[^.]*\./, "진정된 뒤에는 하던 활동으로 짧게 안내하며, 통증·신체 불편이 의심되면 원인 확인을 우선한다.")
+    .replace(/진정된 뒤에는 먼저 ((보건교사와 함께 )?)통증·신체 불편 여부를 확인해, 통증이 의심되면 요구를 다시 제시하지 않고 원인 확인을 우선하며, 통증이 의심되지 않고 중단했던 요구가 있었다면 미리 정해 둔 최소 분량으로 다시 제시한다\./, "진정된 뒤에는 먼저 $1통증·신체 불편 여부를 확인해, 통증이 의심되면 원인 확인을 우선하고, 그렇지 않으면 하던 활동으로 짧게 안내한다."));
   // 감각 기능이 없으면 '감각 소거·차단' 문장을 뺀다 (원장 승인 2026-12-01)
   if (!f.sens) safety = safety.map((t) => t.replace(/\s*감각 소거·차단 같은 절차는[^.]*\./, ""));
   // 1차가 신체·통증이면 소거를 쓰지 않으므로 '소거 절차를 쓸 때' 줄, '감각 소거·차단…', '원하는 것을 주지 않되'를 뺀다 (원장 승인 2026-12-01)
@@ -1076,7 +1081,9 @@ function crisisSafetyFor(setting, flags) {
     safety = [...safety.filter((t) => !/^(자해가 있을 때|공격·던지기가 있을 때):/.test(t)),
       school ? "자해·공격·던지기가 새로 나타나면 학교 보고 절차에 따라 알리고 안전 수칙과 대응을 PBS 자문위원과 다시 정한다."
         : "자해·공격·던지기가 새로 나타나면 당일 원장에게 보고하고 안전 수칙과 대응을 함께 다시 정한다."];
-    crisis = crisis.map((t) => t.replace("자해가 있으면 아래 안전 수칙의 '자해가 있을 때' 방법으로 보호한다.", "자해가 있으면 몸을 붙잡지 않는 범위에서 쿠션·매트를 대어 머리와 몸을 보호한다.").replace(/ 자해와 공격이 함께 있으면[^.]*\./, "")); // 해당 없는 아이에게는 빼기 (2026-12-08)
+    crisis = crisis.map((t) => t.replace(/주변의 위험한 물건을 치우고, 공격·던지기가 있으면 (아동|학생)과 거리를 확보하며, 자해가 있으면 [^.]*\./, "주변의 위험한 물건을 치운다.")
+      .replace(/ 다칠 위험이 큰 순간에 짧게 막거나 떼어 놓는 것은[^.]*\. 계획적으로 반복하는 차단·신체 촉구는[^.]*\./, "").replace(" 신체 개입 여부는 미리 정한 대로 한다.", "").replace(/ 자해와 공격이 함께 있으면[^.]*\./, "")); // 해당 없는 조건 빼기 (2026-12-09)
+    safety = safety.map((t) => t.replace(/, 자해·공격·던지기가 있는 경우에는 소거를 단독으로 쓰지 않고 [^.]*정한다\. 행동이/, ", 행동이")); // 해당 없는 아이에게는 빼기 (2026-12-08)
   }
   // 자기 몸에만 하면 자해 문장만, 남·물건에만 하면 공격 문장만 (원장 승인 2026-12-08)
   if (f.harmful && f.sib !== undefined && f.aggr !== undefined && !(f.sib && f.aggr)) {
@@ -1085,23 +1092,31 @@ function crisisSafetyFor(setting, flags) {
       ? t.replace(/공격·던지기가 있으면 (아동|학생)과 거리를 확보하며, 자해가 있으면/, "자해가 있으면").replace(/ 자해와 공격이 함께 있으면[^.]*\./, "")
       : t.replace(/, 자해가 있으면 [^.]*보호한다\./, (m) => "한다.").replace("거리를 확보하며한다.", "거리를 확보한다.").replace(/ 자해와 공격이 함께 있으면[^.]*\./, ""));
   }
+  if (f.harmful) safety = safety.map((t) => t.replace(/, 자해·공격·던지기가 있는 경우에는 소거를 단독으로 쓰지 않고 [^.]*정한다\. 행동이/, ", 행동이")); // 4번 ※와 겹침 (2026-12-09)
+  if (school && f.sens && !f.esc && !f.attn) safety = safety.filter((t) => !/^소거 절차를 쓸 때:/.test(t)); // 학교 감각은 4번에 소거가 없음
   if (f.harmful && f.sibKind && SIB_KIND_SAFETY[f.sibKind]) {
     const line = SIB_KIND_SAFETY[f.sibKind][school ? "school" : "center"];
-    safety = safety.map((t) => /^자해가 있을 때:/.test(t) ? (f.sens ? line : line.replace(/\s*감각 소거·차단 같은 절차는[^.]*\./, "")) : t);
+    // 감각 소거는 4번 ※에서 정하므로 여기서는 신체 개입만 (되풀이 줄임·문장 깨짐 고침, 2026-12-09)
+    safety = safety.map((t) => /^자해가 있을 때:/.test(t) ? line.replace("방법이나 감각 소거·차단 같은 절차는", "방법은").replace(/\s*감각 소거·차단 같은 절차는[^.]*\./, "") : t);
   }
+  if (f.harmful && f.aggr && f.throwObj === false) crisis = crisis.map((t) => t.replace("공격·던지기가 있으면", "공격이 있으면"));
+  // 공격 줄 안에 합쳐 넣는다 (따로 줄을 만들면 같은 말이 겹침)
+  if (f.harmful && f.aggr) safety = safety.map((t) => !/^공격·던지기가 있을 때:/.test(t) ? t : t
+    .replace(/^공격·던지기가 있을 때:/, f.throwObj ? "공격·던지기가 있을 때:" : "공격이 있을 때:")
+    .replace("던질 수 있는 물건을 손 닿지 않는 곳에 두고 다른 사람과", f.throwObj ? "던지거나 엎을 수 있는 물건은 미리 정리해 두고 다른 사람과" : f.throwObj === false ? "다른 사람과" : "던질 수 있는 물건을 손 닿지 않는 곳에 두고 다른 사람과")
+    .replace(/ 행동 뒤의 대응은/, f.adultAggr ? " " + (f.grab || f.tan ? "물건을 돌려받거나 요구를 하는" : f.esc ? "과제를 요구하는" : "가까이 있는") + " 어른은 팔 길이만큼 떨어져 서고, 밀치거나 때리려 하면 한 걸음 물러선다. 행동 뒤의 대응은" : " 행동 뒤의 대응은"));
+  // 자해와 회피가 함께 있고 통증이 의심되면 다시 제시 여부는 4번의 통증 징후 기준 하나로 (되풀이 줄임, 2026-12-09)
+  if (f.harmful && f.sib && f.esc && f.painFirst && !f.noExt) crisis = crisis.map((t) => t.replace(/진정된 뒤에는 먼저 ((보건교사와 함께 )?)통증·신체 불편 여부를 확인해[^.]*\.( 다시 제시하는 방식은 PBS 자문위원과 정한 대로 한다\.)?/, "진정된 뒤에는 먼저 $1몸 상태를 확인하고, 요구를 다시 제시할지는 4번의 통증 확인 기준을 따른다."));
   if (!f.elope) return { crisis, safety };
   // 이탈 아이에게는 '거리 확보'가 놓치는 쪽으로 읽히지 않게 덧붙인다
-  crisis = crisis.map((t) => t.replace(/거리를 확보하며,/, "거리를 확보하되 뛰쳐나갈 수 있는 경우에는 시야에서 놓치지 않으며,").replace(/거리를 확보한다\./, "거리를 확보하되 뛰쳐나갈 수 있는 경우에는 시야에서 놓치지 않는다."));
-  const el = (school ? ELOPE_SAFETY.school : ELOPE_SAFETY.center) + (f.attn ? " 따라가고 데려온 뒤의 대응은 4번 계획을 따른다." : "")
-    + (f.esc && !sibEscPain ? " " + (f.attn ? ELOPE_SAFETY.escAfterAttn : ELOPE_SAFETY.esc) + (f.harmful && !f.noExt ? " 과제를 이어 가게 하는 방식도 5번과 같이 " + (school ? "PBS 자문위원과 정한 대로 한다." : "미리 정한 대로 한다.") : "") : "")
-    // 112 신고 문장 바로 뒤에 '다만'이 붙어 신고를 미루라는 뜻으로 읽히지 않게, 앞에 '데려온 뒤' 문장이 없으면 따로 쓴다 (2026-12-01)
-    + (f.painFirst || f.noExt ? " " + (f.esc || f.attn ? ELOPE_SAFETY.pain : "데려온 뒤에는 먼저 " + (school ? "보건교사와 함께 " : "") + "통증·신체 불편 여부를 확인한다.") : "");
+  // 따라가기는 4번 첫 줄에 있으므로 위기 칸에는 덧붙이지 않는다 (2026-12-09)
+  const el = (school ? ELOPE_SAFETY.school : ELOPE_SAFETY.center); // 데려온 뒤의 대응은 4번 첫 줄에만 (2026-12-09)
   return { crisis, safety: [...safety, el] };
 }
 
 // 부모님용: 처음엔 더 심해질 수 있음 (원장 승인 2026-12-01)
 const PARENT_BURST = {
-  escape: "이렇게 바꾸면 처음에는 문제행동이 잠시 더 심해질 수 있으나, 그때 과제를 거두시면 더 심하게 해야 피할 수 있다고 배우게 되므로 흔들리지 않고 일관되게 대응하시면 됩니다.",
+  escape: "이렇게 바꾸면 처음에는 문제행동이 잠시 더 심해질 수 있으나, 이때 물러서면 더 심하게 해야 피할 수 있다고 배우게 되므로 흔들리지 않고 일관되게 대응하시면 됩니다.", // 반응1과 같은 말 되풀이 줄임 (2026-12-09)
   tangible: "이렇게 바꾸면 처음에는 문제행동이 잠시 더 심해질 수 있으나, 그때 원하는 것을 주시면 더 심하게 해야 얻는다고 배우게 되므로 흔들리지 않고 일관되게 대응하시면 됩니다.",
 };
 const PARENT_ESC_R0 = "문제행동이 나왔다고 과제를 거두시면 \"이렇게 하면 안 해도 되는구나\"를 배우게 되므로, 행동이 나온 직후에는 양을 줄여 주기보다 말이나 시범으로 도와주시면서 마무리하게 하시는 편이 좋습니다. 다만 몸을 잡고 억지로 시키지는 마시고, 양을 줄이려면 시작하기 전에 미리 정해 두시면 됩니다.";
@@ -1126,7 +1141,7 @@ const PARENT_BIP = {
     prevent: [
       "아이가 얌전히 잘 있을 때 먼저 다가가 관심을 주시는 편이 좋습니다. 문제행동이 나오기 전에 미리, 자주(예: 5~10분마다) \"잘하고 있구나\" 하고 눈을 맞추며 칭찬하시면 됩니다. 다만 문제행동을 한 바로 뒤라면 잠깐 미루셨다가 하시면 됩니다.",
       "관심을 언제 받을 수 있는지 미리 알려 주시면, 아이가 안심하고 기다릴 수 있습니다. 예를 들어 \"이거 다 하면 안아 줄게\"처럼 예고하시면 됩니다.",
-      "잘하는 순간을 놓치지 않고 바로 말해 주시는 것이 중요한데, \"혼자서 신발을 신었구나\", \"동생에게 양보했구나\"처럼 구체적으로 칭찬해 주시는 것이 적절합니다.",
+      "잘하는 순간을 놓치지 않고 바로 말해 주시는 것이 중요한데, \"혼자서 신발을 신었구나\", \"장난감을 제자리에 두었구나\"처럼 구체적으로 칭찬해 주시는 것이 적절합니다.",
       "야단보다 칭찬을 훨씬 많이(4배 이상) 하시는 편이 좋습니다. 아이는 혼나는 것도 관심으로 느끼기 때문에, 야단이 오히려 문제행동을 늘릴 수 있습니다.",
     ],
     teach: [
@@ -1278,7 +1293,7 @@ function parentBipFor(func, setting, secondaryFuncs = [], flags = null) {
   // 자해·공격도 '소리나 느낌' 예시를 빼고 바로 센터와 상의로 (2026-12-06)
   if (fl.elope || fl.harmful || fl.noSoundEx) b = { ...b, respond: b.respond.map((t) => t.replace(" 예를 들어 그 행동으로 나는 소리나 느낌이 덜 생기도록 주변을 바꾸실 수 있습니다.", "")) };
   // 드러눕는 아이(다치게 하지 않을 때): 부모님께 구체적인 방법 (원장 결정 2026-12-09)
-  if (fl.dropDown && !fl.harmful) b = { ...b, respond: b.respond.map((t) => t === PARENT_ESC_R0 ? t + " 바닥에 누워 울면 할 일을 치우지 마시고 곁에서 차분히 기다리셨다가, 울음이 잦아들면 \"하나만 같이 하자\" 하며 할 일을 짚어 보여 주시는 편이 좋습니다." : t) };
+  if (fl.dropDown && !fl.harmful) b = { ...b, respond: b.respond.map((t) => t === PARENT_ESC_R0 ? t + " 바닥에 누워 울어도 곁에서 차분히 기다리셨다가, 울음이 잦아들면 \"하나만 같이 하자\" 하며 할 일을 짚어 보여 주시는 편이 좋습니다." : t) };
   // 청소년 선호물: '차례 지키기와 나눠 쓰기' 줄은 뺀다 (원장 결정 2026-12-09)
   if (fl.teen) b = { ...b, teach: b.teach.filter((t) => !t.startsWith("차례 지키기와 나눠 쓰기")) };
   // 자해·공격 아이: '~라면' 가정 대신 그대로 말한다 (2026-12-08)
@@ -1314,12 +1329,9 @@ function parentBipFor(func, setting, secondaryFuncs = [], flags = null) {
         const escOn = func === "escape" || secs.includes("escape");
         const objOn = fl.grab && ((func === "tangible" && secs.includes("attention")) || (func === "attention" && secs.includes("tangible")));
         const parts = [escOn && "하던 일을 이어서 하게 할지", objOn && !fl.food && "가져간 물건을 어떻게 돌려받을지"].filter(Boolean);
-        const all = [func, ...secs];
-        // 정하기 전에 지킬 것 (원장 승인 2026-12-06)
-        const dont = [all.includes("tangible") && "원하는 것을 주", !painLine && all.includes("attention") && "관심을 쏟", escOn && !painLine && "할 일을 빼 주"].filter(Boolean);
         return "다치게 하는 행동이 나오면 다른 방법보다 먼저 아이와 주변 사람의 안전을 지켜 주시고, "
           + (parts.length ? parts.join("와 ") + "를 포함한 대응은 " : "어떻게 대응할지는 ") + "다음 상담 때 센터와 함께 정하시면 됩니다."
-          + (dont.length ? (painLine ? " 정하기 전에는 안전과 몸 상태를 먼저 살피시고, 행동 직후에 " : " 정하기 전까지는 행동 직후에 ") + dont.map((t, i) => t + (i < dont.length - 1 ? "거나" : "지")).join(" ") + " 않는 편이 좋습니다." : (painLine ? " 정하기 전에는 안전과 몸 상태를 먼저 살피시면 됩니다." : " 정하기 전까지는 행동 직후에 길게 반응하지 않는 편이 좋습니다."));
+          ; // 나3: '정하기 전까지는 …' 문장은 뺀다 — 안전 먼저, 대응은 상담 때 정함 (원장 결정 2026-12-09)
       })());
   // 선호물 기능이 있으면 아픈 날에도 행동 직후에는 주지 않게 (원장 승인 2026-12-01)
   // 2026-12-02 엄마 검토 2명: 회피 기능이면 '아파 보이면 쉬게'가 행동 직후 쉬기로 읽히지 않게
@@ -1332,7 +1344,21 @@ function parentBipFor(func, setting, secondaryFuncs = [], flags = null) {
   // 통증이 의심되면 뛰쳐나갔다 데려온 뒤에도 몸 상태부터 (전문가용과 맞춤, 2026-12-06)
   if (painLine && fl.elope) b = { ...b, respond: b.respond.map((t) => t.replace("데려온 뒤에는 길게", "데려온 뒤에는 먼저 아픈 곳이 없는지 살피시고, 길게").replace("데려온 뒤에도 길게", "데려온 뒤에는 먼저 아픈 곳이 없는지 살피시고, 길게").replace("돌아온 뒤에는 길게", "돌아온 뒤에는 먼저 아픈 곳이 없는지 살피시고, 길게")) };
   if (top.length) b = { ...b, respond: [...top, ...b.respond] };
+  // 아이에게 맞는 예시로 (2026-12-09): 학령기는 숙제·정리, 뛰쳐나가는 아이는 '자리에 있었구나'
+  if (fl.older && !fl.teen) b = { ...b, prevent: b.prevent.map((t) => t.replace("\"양치 먼저 할까, 옷 먼저 입을까?\"", "\"숙제 먼저 할까, 정리 먼저 할까?\"")) };
+  // 감각 예시를 아이 행동에 맞춘다 (2026-12-09)
+  if (fl.oral === false) b = { ...b, why: b.why.replace("(만지는 느낌, 움직이는 느낌, 보는 느낌 등)", "(듣는 느낌, 만지는 느낌, 움직이는 느낌, 보는 느낌 등)"), prevent: b.prevent.map((t) => t.replace("무엇을 보거나 듣거나 만지거나 입에 넣을 때, 또는", "무엇을 보거나 듣거나 만질 때, 또는")) };
+  if (fl.oral === true) b = { ...b, why: b.why.replace("(만지는 느낌, 움직이는 느낌, 보는 느낌 등)", "(입으로 깨물거나 무는 느낌 등)"), prevent: b.prevent.map((t) => t.replace("무엇을 보거나 듣거나 만지거나 입에 넣을 때, 또는 몸을 움직일 때 행동이 나오는지", "어떤 때 입에 넣거나 깨무는 행동이 나오는지")) };
+  // 다치게 하는 행동이 없으면 그 단서는 빼고, 학교 감각은 전문가용처럼 감각 줄이기 예시를 뺀다
+  if (!fl.harmful) b = { ...b, respond: b.respond.map((t) => t.replace(" 다만 자기 몸이나 다른 사람을 다치게 하는 행동이라면 이 방법을 쓰기 전에 센터와 먼저 상의하시면 됩니다.", "")) };
+  if ((setting === "school" || setting === "pbs") && func === "sensory") b = { ...b, respond: b.respond.map((t) => t.replace(/ 가능하면 그 행동이 주는 자극을 안전한 범위에서 줄여 주시면 됩니다\. 예를 들어 그 행동으로 나는 소리나 느낌이 덜 생기도록 주변을 바꾸실 수 있습니다\./, "").replace("문제행동에는 차분하게 반응하시는 편이 좋으며,", "문제행동에는 차분하게 반응하시는 편이 좋습니다.")) };
   if (fl.teen) b = { ...b, prevent: b.prevent.map(teenize), teach: b.teach.map(teenize), respond: b.respond.map(teenize) };
+  // 초등 이하는 휴대폰 예시 대신 태블릿·영상 (중·고등학생 말로 바꾼 뒤에 적용, 2026-12-09)
+  if (!fl.teen) b = { ...b, prevent: b.prevent.map((t) => t.replace("(예: 휴대폰·태블릿)", "(예: 태블릿·영상)")), teach: b.teach.map((t) => t.replace("(예: 휴대폰·태블릿)", "(예: 태블릿·영상)")), respond: b.respond.map((t) => t.replace("(예: 휴대폰·태블릿)", "(예: 태블릿·영상)")) };
+  // 뛰쳐나가기·자리 이탈 아이 칭찬 예시 (중·고등학생 말로 바꾼 뒤에 적용, 2026-12-09)
+  if ((fl.elope || fl.seat) && !fl.teen) b = { ...b, teach: b.teach.map((t) => t.replace("\"장난감을 제자리에 두었구나\"", "\"끝까지 자리에 있었구나\"")), prevent: b.prevent.map((t) => t.replace("\"장난감을 제자리에 두었구나\"", "\"끝까지 자리에 있었구나\"")) };
+  const soft = (t) => String(t).replace(/위험하지 않은 문제행동/g, "위험하지 않은 가벼운 행동").replace(/문제행동/g, "이 행동").replace(/이 행동이 아닌 /g, "그 행동이 아닌 ");
+  b = { why: soft(b.why), prevent: b.prevent.map(soft), teach: b.teach.map(soft), respond: b.respond.map(soft) };
   if (setting !== "school" && setting !== "pbs") return b;
   return { why: toSchoolParentText(b.why), prevent: b.prevent.map(toSchoolParentText), teach: b.teach.map(toSchoolParentText), respond: b.respond.map(toSchoolParentText) };
 }
@@ -1375,6 +1401,25 @@ function targetLabel(t, emptyText = "________") {
   const v = String(t || "").trim().replace(/^['"‘’“”]+|['"‘’“”]+$/g, "").trim();
   return v || emptyText;
 }
+// 부모님용 맨 위 요약 상자: 보이는 행동 + 집에서 이것만은 꼭 3줄 (원장 승인 2026-12-09, 표 안이므로 개조식)
+function parentTopBox(func, flags, target) {
+  const fl = flags || {};
+  const L = {
+    escape: ["할 일은 잘게 나누고, 얼마나 하면 끝나는지 먼저 보여 주기", "\"쉬고 싶어요\"·\"도와주세요\"를 알리면 바로 들어주기",
+      fl.dropDown ? "드러누워도 할 일은 치우지 않고, 잦아들면 \"하나만 같이 하자\"로 이어 가기" : "이 행동이 나와도 할 일을 바로 거두지 않고, 정한 만큼은 함께 마무리하기"],
+    attention: ["바르게 있을 때 먼저 다가가 자주 관심 주기", "\"봐 주세요\"처럼 바르게 부르면 바로 눈을 맞춰 반응하기", "위험하지 않은 행동에는 말·눈맞춤을 줄이고 담담하게 대하기"],
+    tangible: ["좋아하는 것을 끝내야 할 때는 미리 예고하기", "말이나 카드로 바르게 요청하면 바로 들어주기(사용 시간을 정한 물건은 정한 시간 안에서)", "이 행동으로는 원하는 것을 주지 않기"],
+    sensory: ["행동이 언제 나오는지 살펴보고, 비슷한 느낌을 주는 도구를 손 닿는 곳에 두기", "정해진 때마다 좋아하는 감각 놀이를 미리 하게 하기", "도구를 바르게 쓰면 바로 칭찬하기"],
+    physical: ["아파 보이면 혼내기보다 먼저 아픈 곳이 없는지 살피기", "\"아파요\"를 말이나 카드로 알리게 가르치기", "행동이 갑자기 심해지면서 열·구토가 있으면 바로 진료받기"],
+  };
+  const lines = [...(L[func] || L.escape)];
+  // 다치게 하는 행동이 있으면 셋째 줄은 안전 (대응 방법은 상담 때 정함, 나3과 같게)
+  if (fl.harmful) lines[2] = "다치게 하는 행동이 나오면 다른 것보다 먼저 안전 지키기";
+  else if (fl.elope) lines[2] = "밖으로 뛰어나가면 바로 따라가 안전하게 데려오기"; // 뛰쳐나가기는 반응 줄이기보다 안전이 먼저
+  if (fl.teen) for (let i = 0; i < lines.length; i++) lines[i] = lines[i].replace("말이나 카드로", "말로").replace("좋아하는 감각 놀이", "좋아하는 감각 활동");
+  return { beh: targetLabel(target, ""), lines };
+}
+
 function parentSafetyFor(setting, flags) {
   // 표적행동이 자해·공격이 아니면 자해·때리기 문장은 빼고 '새로 나오면 알리기'만 (원장 승인 2026-12-07)
   if (flags && !flags.harmful) {
@@ -1396,7 +1441,9 @@ function parentSafetyFor(setting, flags) {
   const base4 = !one ? base3k : base3k
     .filter((t) => flags.sib ? !t.startsWith("남을 때리거나 밀치거나 물건을 던지거나 엎는") : !t.startsWith("자해 행동이 나오는 동안에는") && !(flags.sibKind && t === SIB_KIND_SAFETY[flags.sibKind].parent))
     .map((t) => flags.sib ? t : ((u) => { const B = " 혼자 대응하기 어려우면 집에 있는 다른 어른을 먼저 부르시고, 형제자매가 있으면 다른 방으로 보내시면 됩니다."; return u.includes(" 아이 체격이") ? u.replace(" 아이 체격이", B + " 아이 체격이") : u.startsWith("남을 때리거나 밀치거나 물건을 던지거나 엎는") ? u + B : u; })(t.replace(/ 자해와 때리기가 함께 나오면[^.]*\./, "")));
-  const list = flags && flags.elope ? [...base4, flags.teen ? ELOPE_SAFETY.parentTeen : ELOPE_SAFETY.parent] : base4;
+  const list0 = flags && flags.elope ? [...base4, flags.teen ? ELOPE_SAFETY.parentTeen : ELOPE_SAFETY.parent] : base4;
+  // 던지기·엎기가 없는 아이는 그 말을 빼고 (2026-12-09)
+  const list = flags && flags.throwObj === false ? list0.map((t) => t.replace("남을 때리거나 밀치거나 물건을 던지거나 엎는 행동이", "남을 때리거나 밀치는 행동이")) : list0;
   return (setting === "school" || setting === "pbs") ? list.map(toSchoolParentText) : list;
 }
 
@@ -1499,7 +1546,7 @@ const INTERVENTION_LIB = {
     ],
     consequence: [
       "도전적 행동으로는 원하는 물건을 얻지 못하게 한다 (소거: 행동 후 선호물을 제공하지 않는다). 자해·공격·던지기가 있으면 적용 여부·신체 개입 범위를 먼저 정한다.",
-      "적절한 요청에는 즉시 선호물을 제공한다 (대체행동 차별강화, DRA). 요청이 자리 잡으면 '지금은 안 되지만 이따가'와 기다리기를 점차 섞어, 요청할 때마다 바로 얻지는 못하는 상황에도 익숙해지게 한다. 원하는 것이 다른 아동이 쓰고 있는 물건이면 그 아동에게 '빌려줘'라고 요청하고 차례를 기다리게 하며, 사용 시간이 정해진 물건(예: 휴대폰·태블릿)은 정한 시간 안에서만 바로 제공하고 그 밖에는 언제 쓸 수 있는지 알려 준다.",
+      "적절한 요청에는 즉시 선호물을 제공한다 (대체행동 차별강화, DRA). 요청이 자리 잡으면 '지금은 안 되지만 이따가'와 기다리기를 점차 섞어, 요청할 때마다 바로 얻지는 못하는 상황에도 익숙해지게 한다. 원하는 것이 다른 아동이 쓰고 있는 물건이면 그 아동에게 '빌려줘'라고 요청하고 차례를 기다리게 하며, 사용 시간이 정해진 물건(예: 태블릿·영상)은 정한 시간 안에서만 바로 제공하고 그 밖에는 언제 쓸 수 있는지 알려 준다.",
       "정해진 시간 동안 도전적 행동 없이 기다리면 선호물을 제공한다 (타행동 차별강화, DRO).",
       "소거 초기의 소거 폭발을 예상하고 일관되게 대응한다.",
     ],
@@ -1563,7 +1610,7 @@ const INTERVENTION_LIB_SCHOOL = {
       "이 학생에게는 분량·난이도를 사전에 조정한 과제를 준비한다 (수정된 과제, 또래와 다른 양이어도 무방).",
       "수업 일과와 과제 순서를 시각적 일정표로 제시해 예측 가능성을 높인다.",
       "쉬운 지시·과제를 연달아 제시해 성공 경험을 준 뒤 어려운 과제로 넘어간다 (행동 관성: 고확률 지시 연속).",
-      "정해진 조건에서 '휴식 패스' 카드를 쓸 수 있게 한다 (교실 안에서 허용된 방식으로 잠깐 쉬는 방법).",
+      "정해진 횟수·시간 안에서 '쉬고 싶어요' 카드로 잠깐 쉬기를 요청할 수 있게 한다 (교실 안에서 허용된 방식으로).",
     ],
     replacement: [
       "적절히 도움·휴식을 요청하는 방법을 가르친다 (예: '도와주세요'·'쉬고 싶어요'가 그려진 도움 요청 카드를 책상 위에 붙여 두고 짚기).",
@@ -1609,7 +1656,7 @@ const INTERVENTION_LIB_SCHOOL = {
     ],
     consequence: [
       "도전적 행동으로는 원하는 것을 얻지 못하게 하며, 학급 규칙으로 일관되게 적용한다.",
-      "적절한 요청·기다림에는 약속대로 선호물·차례를 제공한다 (대체행동 차별강화, DRA). 처음에는 요청할 때마다 제공하고, 요청이 자리 잡으면 기다리기를 점차 섞는다. 다른 학생이 쓰고 있는 물건이면 '빌려줘'라고 요청하고 차례를 기다리게 하며, 사용 시간이 정해진 물건(예: 휴대폰·태블릿)은 정한 시간 안에서만 제공하고 그 밖에는 언제 쓸 수 있는지 알려 준다.",
+      "적절한 요청·기다림에는 약속대로 선호물·차례를 제공한다 (대체행동 차별강화, DRA). 처음에는 요청할 때마다 제공하고, 요청이 자리 잡으면 기다리기를 점차 섞는다. 다른 학생이 쓰고 있는 물건이면 '빌려줘'라고 요청하고 차례를 기다리게 하며, 사용 시간이 정해진 물건(예: 태블릿·영상)은 정한 시간 안에서만 제공하고 그 밖에는 언제 쓸 수 있는지 알려 준다.",
       "차례를 잘 지키거나 기다린 것을 학급 차원에서 인정·강화한다.",
     ],
   },
@@ -1830,10 +1877,10 @@ function generateBIP(func, childName, targetBeh, setting, secondaryFuncs = [], f
   const libs = setting === "pbs" ? INTERVENTION_LIB_SCHOOL : INTERVENTION_LIB;
   const lib = libs[func];
   if (!lib) return null;
-  const name = displayName(childName);
+  const name = displayName(childName, !!flags.teen);
   // 목표행동은 따옴표로 묶어 "'물건 던지기' 행동"처럼 넣는다 (입력 문구가 무엇이든 문장이 깨지지 않게)
   const rawBeh = (targetBeh || "").trim().replace(/['"‘’“”]/g, "");
-  const beh = rawBeh ? (/행동$/.test(rawBeh) ? `'${rawBeh}'` : `'${rawBeh}' 행동`) : "도전적 행동"; // '자해 행동' 행동이 되지 않게 (2026-12-08)
+  const beh = rawBeh ? (rawBeh.length > 14 ? "표적행동" : /행동$/.test(rawBeh) ? `'${rawBeh}'` : `'${rawBeh}' 행동`) : "도전적 행동"; // 긴 표적행동은 따옴표로 되풀이하지 않음 (2026-12-09) // '자해 행동' 행동이 되지 않게 (2026-12-08)
   // 1차가 신체·통증이면 의학적 원인 확인 뒤 재평가하므로 2차 중재를 넣지 않는다
   const secs = func === "physical" ? [] : (secondaryFuncs || []).filter((f) => f !== func && libs[f]);
   const secAnt = [], secRep = [], secCon = [], secAntTop = [], secConTop = [];
@@ -1868,7 +1915,7 @@ function generateBIP(func, childName, targetBeh, setting, secondaryFuncs = [], f
       // 이유 괄호는 '적용하지 않는다' 바로 뒤에, 선호물 문장은 따로 (원장 승인 2026-12-01)
       const sibEsc = flags.harmful && flags.sib !== false && others.includes("escape"); // 자해 + 회피 + 통증 (원장 결정 2026-12-08)
       secConTop.push(tag + (sibEsc
-        ? "자해가 있고 통증이 의심되므로, 진료로 통증 여부를 확인하기 전까지는 행동 직후 몸 상태를 먼저 살펴 통증 징후(머리를 감싸기, 평소와 다른 울음·표정 등)가 있으면 과제를 중단하고, 징후가 없으면 미리 정한 최소 분량까지만 이어 가며, " + (names.length ? "그보다 더 이어 가게 하는 이 칸의 " + names.join("·") + " 항목은 의학적 확인 뒤 적용 여부를 정한다." : "과제 지속은 의학적 확인 뒤 적용 여부를 정한다.")
+        ? "자해가 있고 통증이 의심되므로, 진료로 통증 여부를 확인하기 전까지는 행동 직후 몸 상태를 먼저 살펴 통증 징후(머리를 감싸기, 평소와 다른 울음·표정 등)가 있으면 과제를 중단하고, 징후가 없으면 미리 정한 최소 분량까지만 이어 가며, " + (names.length ? "그보다 더 이어 가게 하는 이 칸의 " + names.join("·") + " 항목은 의학적 확인을 마친 뒤에 위 ※의 절차로 적용 여부를 정한다." : "과제 지속은 의학적 확인 뒤 적용 여부를 정한다.")
         : "통증·신체 불편이 의심되는 동안에는 " + (names.length ? "이 칸의 " + names.join("·") + " 항목을 적용하지 않고 " : "") + "몸 상태를 살피며 안전 확보와 원인 확인을 우선한다"
         + (isSchool || !names.length ? "." : " (실제 통증을 방치할 위험)."))
         + (hasTan ? " 선호물은 행동 직후에 주지 않고, 진정된 뒤에도 요청·차례 같은 정해진 방식을 거쳐서만 얻게 한다." : ""));
@@ -1891,8 +1938,8 @@ function generateBIP(func, childName, targetBeh, setting, secondaryFuncs = [], f
   });
   // 뛰쳐나가는 아이: 무관심 줄을 '데려오는 동안에도 같은 방식'으로 잇는다 (2026-12-08)
   function elopeAttn(t) {
-    return t.replace("도전적 행동에는 계획된 무관심(소거)을 적용한다 — 눈맞춤·말·표정 반응을 최소화한다.", "도전적 행동에는 계획된 무관심(소거)을 적용해 눈맞춤·말·표정 반응을 최소화하며, 뛰쳐나가면 위 항목대로 데려오는 동안에도 같은 방식으로 대한다.")
-      .replace("도전적 행동에는 계획된 무관심으로 대응하며,", "도전적 행동에는 계획된 무관심으로 대응하되 뛰쳐나가면 위 항목대로 데려오는 동안에도 같은 방식으로 대하며,");
+    return t.replace("도전적 행동에는 계획된 무관심(소거)을 적용한다 — 눈맞춤·말·표정 반응을 최소화한다.", "도전적 행동에는 계획된 무관심(소거)을 적용해 눈맞춤·말·표정 반응을 최소화한다.")
+      .replace("도전적 행동에는 계획된 무관심으로 대응하며,", "도전적 행동에는 계획된 무관심으로 대응하며,");
   }
   const pre = [], post = [];
   // 표적행동이 자해·공격이면 소거·무관심 항목 앞에 확정 문장을 둔다
@@ -1902,12 +1949,13 @@ function generateBIP(func, childName, targetBeh, setting, secondaryFuncs = [], f
   const secExt = secs.filter((f) => f === "escape" || f === "tangible" || (f === "attention" && func !== "escape")).map((f) => EXT[f]);
   const extName = [...new Set([EXT[func] || "소거", ...secExt])].join("·");
   const harmKind = flags.sib === false ? "공격" : flags.aggr === false ? "자해" : "자해·공격"; // 표적행동 종류에 맞게 (2026-12-08)
+  const peerP = ""; // 또래 보호는 5번 위기·안전 칸에만 (나4 겹침 줄임, 2026-12-09)
   if (flags.harmful && func !== "physical") pre.push(isSchool && func === "sensory"
     // 학교 감각 1차에는 감각 소거 항목이 없으므로 따로 쓴다 (A6 원장 승인 2026-12-01). 2차 소거가 있으면 그 이름을 덧붙인다
-    ? "※ 이 학생의 표적행동은 " + harmKind + "에 해당하므로, 행동이 나오는 동안에는 먼저 안전을 확보하고 또래를 보호하며, 계획적으로 감각 자극을 차단하거나 신체로 개입하는 절차는 PBS 자문위원과 정한 범위에서만 한다. 다칠 위험이 큰 순간의 짧은 보호는 5번 위기 절차를 따른다."
+    ? "※ 이 학생의 표적행동은 " + harmKind + "에 해당하므로, 행동이 나오는 동안에는 먼저 안전을 확보하" + (peerP ? peerP + "하" : "") + "며, 계획적으로 감각 자극을 차단하거나 신체로 개입하는 절차는 PBS 자문위원과 정한 범위에서만 한다. 다칠 위험이 큰 순간의 짧은 보호는 5번 위기 절차를 따른다."
       + (secExt.length ? " 이 칸의 " + [...new Set(secExt)].join("·") + " 항목도 PBS 자문위원과 함께 적용 여부·신체 개입 범위를 정한 뒤 적용한다." : "")
     : isSchool
-    ? "※ 이 학생의 표적행동은 " + harmKind + "에 해당하므로, 이 칸의 " + extName + " 항목은 PBS 자문위원과 함께 적용 여부·신체 개입 범위를 정한 뒤 적용하고, 행동이 나오는 동안에는 먼저 안전을 확보하고 또래를 보호한다. 다칠 위험이 큰 순간의 짧은 보호는 5번 위기 절차를 따른다."
+    ? "※ 이 학생의 표적행동은 " + harmKind + "에 해당하므로, 이 칸의 " + extName + " 항목은 PBS 자문위원과 함께 적용 여부·신체 개입 범위를 정한 뒤 적용하고, 행동이 나오는 동안에는 먼저 안전을 확보" + (peerP ? "하" + peerP : "") + "한다. 다칠 위험이 큰 순간의 짧은 보호는 5번 위기 절차를 따른다."
     : "※ 이 아동의 표적행동은 " + harmKind + "에 해당하므로, 이 칸의 " + extName + " 항목은 적용 여부·신체 개입 범위를 먼저 정한 뒤 적용하고, 행동이 나오는 동안에는 먼저 안전을 확보한다.");
   // 2026-12-02 검토: '정한 뒤 적용'이 그 전에는 선호물을 줘도 된다고 읽히지 않게
   // 2026-12-06 원장 승인: 회피·관심·선호물에도 정하기 전 기본값을 넣는다 (관심은 2차여도 넣음 — 부모님용과 같게, 2026-12-07)
@@ -1918,7 +1966,7 @@ function generateBIP(func, childName, targetBeh, setting, secondaryFuncs = [], f
       all.includes("attention") && "길게 반응하지 않",
       all.includes("tangible") && "선호물을 주지 않",
     ].filter(Boolean);
-    if (before.length) pre[pre.length - 1] += " 정하기 전에도 행동 직후에 " + before.map((t, i) => t + (i < before.length - 1 ? "고" : "는다")).join(", ") + ".";
+    if (before.length) pre[pre.length - 1] = pre[pre.length - 1].replace(/항목은 (PBS 자문위원과 함께 )?적용 여부·신체 개입 범위를 (먼저 )?정한 뒤 적용하고/, (m, a) => "항목을 어떤 방식·신체 개입 범위로 적용할지는 " + (a ? "PBS 자문위원과 함께 " : "") + "먼저 정하고") + " 정하기 전에도 행동 직후에 " + before.map((t, i) => t + (i < before.length - 1 ? "고" : "는다")).join(", ") + ".";
   }
   // 통증 점수도 1차와 비슷하면(2차로 고르지 않았어도) 몸 상태 확인을 넣는다 — 소거 항목보다 먼저 읽히게 맨 위로 (원장 승인 2026-12-01)
   const painTop = [];
@@ -1929,7 +1977,7 @@ function generateBIP(func, childName, targetBeh, setting, secondaryFuncs = [], f
       const extIn = (x) => x === func || x === "escape" || (x === "attention" && func !== "escape");
       const nm = [...new Set([func, ...secs].filter(extIn).map((x) => NM[x]).filter(Boolean))].join("·");
       const tan = [func, ...secs].includes("tangible") ? " 통증 여부와 관계없이 선호물은 행동 직후에 주지 않으며, 진정된 뒤에도 요청·차례 같은 정해진 방식을 거쳐서만 얻게 한다." : "";
-      if (flags.harmful && flags.sib !== false && [func, ...secs].includes("escape")) return "확인하며, 자해가 있으므로 진료로 통증 여부를 확인하기 전까지는 행동 직후 몸 상태를 먼저 살펴 통증 징후(머리를 감싸기, 평소와 다른 울음·표정 등)가 있으면 과제를 중단하고 징후가 없으면 미리 정한 최소 분량까지만 이어 가며, " + (nm ? "그보다 더 이어 가게 하는 이 칸의 " + nm + " 항목은 의학적 확인 뒤 적용 여부를 정한다." : "보호자에게 의료 확인을 권한다.") + tan; // 원장 결정 2026-12-08
+      if (flags.harmful && flags.sib !== false && [func, ...secs].includes("escape")) return "확인하며, 자해가 있으므로 진료로 통증 여부를 확인하기 전까지는 행동 직후 몸 상태를 먼저 살펴 통증 징후(머리를 감싸기, 평소와 다른 울음·표정 등)가 있으면 과제를 중단하고 징후가 없으면 미리 정한 최소 분량까지만 이어 가며, " + (nm ? "그보다 더 이어 가게 하는 이 칸의 " + nm + " 항목은 의학적 확인을 마친 뒤에 위 ※의 절차로 적용 여부를 정한다." : "보호자에게 의료 확인을 권한다.") + tan; // 원장 결정 2026-12-08
       return "확인하며, 통증이 의심되는 날에는 " + (nm ? "이 칸의 " + nm + " 항목을 적용하지 않고 " : "몸 상태 확인을 우선하고 ") + "보호자에게 의료 확인을 권한다." + tan;
     })());
   // 2차가 회피일 때: 1차 선호물·감각의 '요청하면 준다'가 과제에서 빠져나가는 통로가 되지 않게 (원장 승인 2026-12-01)
@@ -1939,15 +1987,20 @@ function generateBIP(func, childName, targetBeh, setting, secondaryFuncs = [], f
     ? t + " 다만 과제 중 요청에는 '먼저 ○○, 그다음 △△'로 안내하고 정해진 분량을 마친 뒤 제공한다."
     // 센터 관심 + 공격: 또래가 맞지 않게 (원장 승인 2026-12-06)
     : flags.elope ? elopeAttn(t)
-    : flags.harmful && flags.aggr !== false && !isSchool && /^짝수업·그룹 수업에서는 또래가/.test(t) ? t + " 밀리거나 맞을 위험이 있으면 또래를 먼저 다른 자리로 옮긴다." : t);
+    : false && /^짝수업·그룹 수업에서는 또래가/.test(t) ? t + " 밀리거나 맞을 위험이 있으면 또래를 먼저 다른 자리로 옮긴다." : t);
   // 뛰쳐나가기: 데려온 뒤 대응 (부모님용과 맞춤, 원장 승인 2026-12-06)
-  if (flags.harmful && flags.aggr !== false && !isSchool && func !== "attention" && secs.includes("attention")) post.push("짝수업·그룹 수업에서 밀리거나 맞을 위험이 있으면 또래를 먼저 다른 자리로 옮긴다.");
+  if (false) post.push("짝수업·그룹 수업에서 밀리거나 맞을 위험이 있으면 또래를 먼저 다른 자리로 옮긴다.");
   // 옷 벗기·자리 이탈: 그 자리에서 할 일 (원장 승인 2026-12-07)
   const painNow = func === "physical" || secs.includes("physical") || flags.painCheck;
   if (flags.undress) post.push((isSchool ? "옷을 벗으면 먼저 다른 학생의 시선을 가리고(가림막·자리 이동), " : "옷을 벗으면 ")
     + "말·표정을 줄인 채 담담하게 다시 입게 하며(어려우면 도와 입힌다), " + (painNow ? "통증이 의심되지 않으면 " : "") + "하던 활동으로 돌아가게 한다.");
   if (flags.seat) post.push("자리를 뜨면 말·표정을 줄인 채 짧게 자리로 안내하고, " + (painNow ? "통증이 의심되지 않으면 " : "") + "하던 활동을 이어 가게 한다.");
   const elopeTop = [];
+  if (flags.shout) post.push("소리를 지르면 같은 크기로 맞대응하거나 길게 설득하지 않고, 낮고 짧은 목소리로 한 번만 안내한 뒤 잦아들 때까지 기다리며"
+    + ([func, ...secs].includes("tangible") && [func, ...secs].includes("escape") ? ", 소리를 질렀다고 걷은 물건을 돌려주거나 요구를 거두지 않는다."
+      : [func, ...secs].includes("tangible") ? ", 소리를 질렀다고 걷은 물건을 돌려주거나 원하는 것을 주지 않는다."
+      : [func, ...secs].includes("escape") ? ", 소리를 질렀다고 요구를 거두지 않는다." : ", 소리를 질렀다고 관심을 더 주지 않는다."));
+  if (flags.tear && [func, ...secs].includes("escape")) post.push("학습지를 찢으면 꾸짖거나 길게 말하지 않고 같은 분량을 새로 제시한다."); // 나5 (2026-12-09)
   // 중·고등학생 선호물: 휴대폰 걷는 방법을 넣고 '빌려줘·차례 지키기'는 뺀다 (원장 결정 2026-12-09)
   const teenTan = !!flags.teen && [func, ...secs].includes("tangible");
   const teenTanStrip = (t) => !teenTan ? t : t.replace("원하는 것이 다른 아동이 쓰고 있는 물건이면 그 아동에게 '빌려줘'라고 요청하고 차례를 기다리게 하며, 사용 시간이 정해진", "사용 시간이 정해진")
@@ -1960,8 +2013,16 @@ function generateBIP(func, childName, targetBeh, setting, secondaryFuncs = [], f
     ? "데려온 뒤에는 따라가는 과정이 놀이나 관심이 되지 않게 담담하게 대하고, 먼저 통증·신체 불편 여부를 확인한다."
     : (secs.includes("physical") || flags.painCheck ? "데려온 뒤에는 먼저 몸 상태를 살피고, 통증이 의심되지 않으면 " : "데려온 뒤에는 ")
       + "따라가는 과정이 놀이나 관심이 되지 않게 말·표정을 줄인 채 담담하게 "
-      + (flags.harmful && [func, ...secs].includes("escape") ? "대하고(하던 과제로 돌아가는 방식은 위 ※대로 정한다)" : "하던 활동으로 돌아가게 하며")
+      + (flags.harmful && [func, ...secs].includes("escape") ? "대하고(하던 과제로 돌아가는 방식은 위 ※대로 정한다)" : [func, ...secs].includes("escape") ? "하던 과제로 돌아가 미리 정해 둔 최소 분량이라도 이어 가게 하며" : "하던 활동으로 돌아가게 하며")
       + ", 밖에서 손에 넣은 물건이 있으면 돌려받는다."));
+  // 입으로 하는 행동이면 구강 예시만, 아니면 씹기 도구 예시를 뺀다 (2026-12-09)
+  const oralFit = (t) => flags.oral === undefined ? t : flags.oral
+    ? t.replace(/예: 촉각 자극이면 촉감 놀잇감, 구강 자극이면 씹기 목걸이, 전정 자극이면 짐볼·흔들의자를 손 닿는 곳에 둔다\./, "예: 씹기 목걸이처럼 입으로 쓰는 도구를 손 닿는 곳에 둔다.")
+    .replace("(보기·듣기·만지기·입·움직임 등)", "(입으로 깨물거나 무는 감각)")
+    : t.replace(/, 구강 자극이면 씹기 목걸이/, "").replace(/, 씹기 목걸이 —/, " —").replace(/, 눈에 덜 띄는 씹기 도구 —/, " —");
+  if (flags.harmful) for (let i = 0; i < ownCon.length; i++) ownCon[i] = ownCon[i].replace("줄지 않고 감각 소거도 쓸 수 있는 범위가 좁으므로,", "줄지 않으므로,"); // 감각 소거 말 되풀이 줄임 (2026-12-09)
+  const fitEx = (t) => (flags.elope || flags.seat ? t.replace("'조용히 앉아서 기다렸구나!'", "'끝까지 자리에 있었구나!'") : t)
+    .replace("(예: 휴대폰·태블릿)", flags.teen ? "(예: 휴대폰)" : "(예: 태블릿·영상)").replace("(예: 태블릿·영상)", flags.teen ? "(예: 휴대폰)" : "(예: 태블릿·영상)");
   const ownRep = lib.replacement.map((t, i) => escTask && func === "sensory" && i === 1
     ? t + " 다만 과제 중에 요청하면 손에 쥐고 쓸 수 있는 도구를 주거나, 정해진 분량을 마친 뒤 제공한다." : t);
   return {
@@ -1972,12 +2033,12 @@ function generateBIP(func, childName, targetBeh, setting, secondaryFuncs = [], f
     antecedent: [...(teenTan ? [isSchool
       ? "휴대폰처럼 사용 시간이 정해진 물건은 걷기 전에 예고하고 학생이 직접 보관함에 넣게 하며, 교사가 손에서 빼앗지 않는다. 돌려받는 시각은 미리 보여 준다."
       : "휴대폰처럼 사용 시간이 정해진 물건은 쓰지 않을 시간이 오기 전에 예고하고 아동이 직접 정해진 곳에 두게 하며, 치료사가 손에서 빼앗지 않는다. 다시 쓸 수 있는 시각은 미리 보여 준다."] : []),
-      ...[...secAntTop, ...lib.antecedent, ...secAnt].filter((t) => !(teenTan && /순서표·차례 표시|공유 자원은 순서표|'누구 차례일까|^전이\(활동 종료\) 전에 예고하고/.test(t)))].map(teenTanStrip).map(flags.teen ? teenize : (x) => x),
-    replacement: [...ownRep, ...secRep].map(teenTanStrip).map(flags.teen ? teenize : (x) => x),
+      ...[...secAntTop, ...lib.antecedent, ...secAnt].filter((t) => !(teenTan && /순서표·차례 표시|공유 자원은 순서표|'누구 차례일까|^전이\(활동 종료\) 전에 예고하고/.test(t)))].map(teenTanStrip).map(flags.teen ? teenize : (x) => x).map(oralFit).map(fitEx),
+    replacement: [...ownRep, ...secRep].map(teenTanStrip).map(flags.teen ? teenize : (x) => x).map(oralFit).map(fitEx),
     // 자해·공격 ※ 문장이 맨 위에 들어가면, 아래 항목 속 같은 뜻의 단서는 빼서 되풀이를 막는다
-    consequence: [...pre, ...painTop, ...secConTop, ...elopeTop, ...(pre.length ? ownCon.map(stripHarmClause) : ownCon), ...(pre.length || ownCon.some((t) => /자해·공격/.test(t)) ? secCon.map(stripHarmClause) : secCon.map((t, i) => secCon.slice(0, i).some((x) => /자해·공격/.test(x)) ? stripHarmClause(t) : t)).map((t) => flags.elope ? elopeAttn(t) : t), ...post].map(teenTanStrip).filter((t) => !(teenTan && /^차례를 잘 지키거나 기다린 것을/.test(t))).map(flags.teen ? teenize : (x) => x),
+    consequence: [...pre, ...painTop, ...secConTop, ...elopeTop, ...(pre.length || !flags.harmful ? ownCon.map(stripHarmClause) : ownCon), ...(pre.length || !flags.harmful || ownCon.some((t) => /자해·공격/.test(t)) ? secCon.map(stripHarmClause) : secCon.map((t, i) => secCon.slice(0, i).some((x) => /자해·공격/.test(x)) ? stripHarmClause(t) : t)).map((t) => flags.elope ? elopeAttn(t) : t), ...post].map(teenTanStrip).filter((t) => !(teenTan && /^차례를 잘 지키거나 기다린 것을/.test(t))).map(flags.teen ? teenize : (x) => x).map(fitEx),
     secondaryFuncs: secs,
-    flags: { noExt: func === "physical", painFirst: !!(flags.painCheck || secs.includes("physical")), attn: func === "attention" || secs.includes("attention"), esc: func === "escape" || secs.includes("escape"), sens: func === "sensory" /* 2차 감각에는 감각 소거 항목이 없음 (2026-12-01) */, teen: !!flags.teen, older: !!flags.older, dropDown: !!flags.dropDown, harmful: !!flags.harmful, sibKind: flags.harmful && flags.sib !== false ? (flags.sibKind || "") : "", sib: flags.harmful ? (flags.sib === undefined ? true : !!flags.sib) : false, aggr: flags.harmful ? (flags.aggr === undefined ? true : !!flags.aggr) : false, elope: !!flags.elope, grab: !!flags.grab, food: !!flags.food, undress: !!flags.undress, seat: !!flags.seat, noSoundEx: !!flags.noSoundEx, painCheck: !!(flags.painCheck && func !== "physical" && !secs.includes("physical")) },
+    flags: { noExt: func === "physical", painFirst: !!(flags.painCheck || secs.includes("physical")), attn: func === "attention" || secs.includes("attention"), esc: func === "escape" || secs.includes("escape"), sens: func === "sensory" /* 2차 감각에는 감각 소거 항목이 없음 (2026-12-01) */, teen: !!flags.teen, older: !!flags.older, dropDown: !!flags.dropDown, harmful: !!flags.harmful, sibKind: flags.harmful && flags.sib !== false ? (flags.sibKind || "") : "", sib: flags.harmful ? (flags.sib === undefined ? true : !!flags.sib) : false, aggr: flags.harmful ? (flags.aggr === undefined ? true : !!flags.aggr) : false, elope: !!flags.elope, grab: !!flags.grab, food: !!flags.food, undress: !!flags.undress, seat: !!flags.seat, noSoundEx: !!flags.noSoundEx, oral: flags.oral === undefined ? null : !!flags.oral, adultAggr: !!flags.adultAggr, tan: func === "tangible" || secs.includes("tangible"), throwObj: !!flags.throwObj, tear: !!flags.tear, shout: !!flags.shout, painCheck: !!(flags.painCheck && func !== "physical" && !secs.includes("physical")) },
   };
 }
 
@@ -4163,6 +4224,13 @@ function BIPSection({ c, assessments, onUpdateCase, readOnly = false, isAdmin = 
     // 표적행동이 비어 있지 않고 소리가 나는 행동이 아니면 '소리·느낌 줄이기' 예시를 뺀다
     noSoundEx: !!String(c.target || "").trim() && !SOUND_RE.test([c.target, c.behaviorDetail].filter(Boolean).join(" ")),
     painCheck: painInScale || agg.tiers.some((t) => t.func === "physical" && (t.tier === "primary" || t.tier === "secondary")),
+    // 입으로 하는 행동인지: 감각 예시를 아이에게 맞춘다 (2026-12-09)
+    oral: /입|씹|빨(기|아|고)|깨물|물어|물기|핥/.test([c.target, c.behaviorDetail].filter(Boolean).join(" ")),
+    // 어른을 향한 공격, 던지기·엎기, 찢기 (나4·나5, 2026-12-09)
+    adultAggr: /(선생님|교사|치료사|엄마|아빠|부모|어른|보조\s*인력)[^,.]{0,12}(때리|밀|치기|치고|꼬집|할퀴|물기|물어|발로|차기|차고|침)/.test([c.target, c.behaviorDetail].filter(Boolean).join(" ")),
+    throwObj: /(던지|엎|뒤집|부수|넘어뜨)/.test([c.target, c.behaviorDetail].filter(Boolean).join(" ")),
+    tear: /찢/.test([c.target, c.behaviorDetail].filter(Boolean).join(" ")),
+    shout: /소리\s*(를\s*)?(지르|질러|질렀)|고함|소리치/.test([c.target, c.behaviorDetail].filter(Boolean).join(" ")),
   };
   const bip = generateBIP(activeFunc, c.name, c.target, c.type, secondaryFuncs, bipFlags);
   // 점수 추천과 다른 기능을 2차로 고른 경우에만 문서에 '직접 선택'으로 적는다
@@ -4318,7 +4386,7 @@ function BIPDocument({ bip, c, agg, onUpdateCase, readOnly = false, isAdmin = fa
   };
   const parentPhotos = savedParent?.photos ?? pEmptyPhotos;
   // 시각카드: 편집본에 저장된 목록 우선, 없으면 기능별 기본
-  const baseVisualCards = getVisualCards(bip.func, { parent: true, secs: bip.secondaryFuncs, teen: bip.flags && bip.flags.teen, school: bip.setting === "school", pain: !!(bip.flags && (bip.flags.painFirst || bip.flags.noExt)) });
+  const baseVisualCards = getVisualCards(bip.func, { parent: true, bodyText: [...(parentBase.prevent || []), ...(parentBase.teach || []), ...(parentBase.respond || [])].join(" "), secs: bip.secondaryFuncs, teen: bip.flags && bip.flags.teen, school: bip.setting === "school", pain: !!(bip.flags && (bip.flags.painFirst || bip.flags.noExt)) });
   const showVisualCards = savedParent?.visualCards ?? baseVisualCards;
   // 지금 부모님용 화면에 어떤 글이 보이는지: 직접 고친 글 / AI 글 / 기본 문안
   const pTextEdited = !!savedParent && !(parentContent.why === parentBase.why && sameList(parentContent.prevent, parentBase.prevent)
@@ -4447,7 +4515,7 @@ function BIPDocument({ bip, c, agg, onUpdateCase, readOnly = false, isAdmin = fa
   const baseRep = usingAi ? keepStarItems(aiBip.replacement, bip.replacement) : bip.replacement;
   const baseCon = usingAi ? keepStarItems(aiBip.consequence, bip.consequence) : bip.consequence;
   const baseHyp = (usingAi && aiBip.hypothesis) || bip.hypothesis;
-  const baseMean = FUNC_MEANING(bip.func, c.name, c.target, bip.setting);
+  const baseMean = FUNC_MEANING(bip.func, c.name, c.target, bip.setting, !!(bip.flags && bip.flags.teen));
 
   const savedEdit = c[editKey] || (c[legacyEditKey] && c[legacyEditKey].func === bip.func ? c[legacyEditKey] : null); // 기능별 편집본
   const [editing, setEditing] = useState(false);
@@ -4479,7 +4547,7 @@ function BIPDocument({ bip, c, agg, onUpdateCase, readOnly = false, isAdmin = fa
   const emptyPhotos = { antecedent: [], replacement: [], consequence: [] };
   const showPhotos = savedEdit?.photos ?? emptyPhotos;
   // 시각카드: 편집본에 저장된 목록 우선, 없으면 기능별 기본
-  const baseVisualCardsX = getVisualCards(bip.func, { secs: bip.secondaryFuncs, teen: bip.flags && bip.flags.teen, school: bip.setting === "school", pain: !!(bip.flags && (bip.flags.painFirst || bip.flags.noExt)) });
+  const baseVisualCardsX = getVisualCards(bip.func, { bodyText: [...(bip.antecedent || []), ...(bip.replacement || []), ...(bip.consequence || [])].join(" "), secs: bip.secondaryFuncs, teen: bip.flags && bip.flags.teen, school: bip.setting === "school", pain: !!(bip.flags && (bip.flags.painFirst || bip.flags.noExt)) });
   const showVisualCardsX = savedEdit?.visualCards ?? baseVisualCardsX;
 
   // ── 원장 확인(승인): 선생님 BIP는 원장이 확인한 내용과 같을 때만 PDF·복사 가능 ──
@@ -4675,7 +4743,7 @@ function BIPDocument({ bip, c, agg, onUpdateCase, readOnly = false, isAdmin = fa
       checkList("이렇게 반응해 주세요", parentContent.respond);
     } else {
       check("1. 기능 가설", showHyp);
-      check("1. 행동의 의미", showMean);
+      if (String(baseMean || "").trim()) check("1. 행동의 의미", showMean);
       checkList("2. 선행중재", showAnt);
       checkList("3. 대체행동중재", showRep);
       checkList("4. 후속결과중재", showCon);
@@ -4707,10 +4775,11 @@ function BIPDocument({ bip, c, agg, onUpdateCase, readOnly = false, isAdmin = fa
     if (!confirmSecDecided()) return;
     if (viewMode === "parent") {
       const pc = parentContent;
-      const nm = displayName(c.name);
+      const nm = displayName(c.name, !!(bip.flags && bip.flags.teen));
       const lines = [
         `[ ${nm} 가정 지원 안내 ]`,
         "",
+        ...(() => { const tb = parentTopBox(bip.func, bip.flags, c.target); return [...(tb.beh ? [`${nm}${K(nm, "이", "가")} 보이는 행동: ${tb.beh}`] : []), "집에서 이것만은 꼭", ...tb.lines.map((t, i) => `  ${i + 1}. ${t}`), ""]; })(),
         `🤔 ${nm}${K(nm, "은", "는")} 왜 이런 행동을 할까요?`,
         pc.why,
         "",
@@ -4743,6 +4812,8 @@ function BIPDocument({ bip, c, agg, onUpdateCase, readOnly = false, isAdmin = fa
     const tiers = docTiers(agg, bip);
     const tierNote = docTierNote(tiers, { ...bip, consequence: showCon });
     const li = (arr) => arr.map((t) => `<div class="item">${esc(t)}</div>`).join("");
+    // 2차 기능 줄은 작은 제목 아래로 (원장 승인 2026-12-09)
+    const liG = (arr) => { const G = groupSecItems(arr); const gr = (gs) => gs.map((g) => `<div style="break-inside:avoid;"><div class="sub2">2차 기능 · ${esc(g.label)}</div>${li(g.items.slice(0, 1).map((x) => x.text))}</div>` + li(g.items.slice(1).map((x) => x.text))).join(""); const pl = UNIFIED_FUNC_NAME[bip.func] ? UNIFIED_FUNC_NAME[bip.func].split(" (")[0] : ""; return li(G.top) + gr(G.first) + (G.first.length && pl && G.main.length ? `<div style="break-inside:avoid;"><div class="sub2">1차 기능 · ${esc(pl)}</div>${li(G.main.slice(0, 1))}</div>` + li(G.main.slice(1)) : li(G.main)) + gr(G.groups); };
     const photoHtml = (arr) => (!arr || !arr.length) ? "" :
       `<div class="photos">${arr.map(photoSrc).filter(Boolean).map((u) => `<img class="photo" src="${u}" />`).join("")}</div>`;
     const title = bip.setting === "school" ? "개별 행동중재계획서 (PBIP)" : "행동중재계획 (BIP)";
@@ -4750,6 +4821,7 @@ function BIPDocument({ bip, c, agg, onUpdateCase, readOnly = false, isAdmin = fa
     return `<!DOCTYPE html><html><head><meta charset="utf-8"><title>${esc(c.name)}_BIP</title>
 <style>
 *{box-sizing:border-box;-webkit-print-color-adjust:exact !important;print-color-adjust:exact !important;}
+@page{size:A4;}
 @media print{*{-webkit-print-color-adjust:exact !important;print-color-adjust:exact !important;}}
 body{font-family:'맑은 고딕','Malgun Gothic',sans-serif;color:#3A2C30;line-height:1.7;padding:40px;max-width:740px;margin:auto;}
 .topbar{height:6px;background:linear-gradient(90deg,#D4728A,#F5A0B1);border-radius:3px;margin-bottom:18px;}
@@ -4768,6 +4840,8 @@ h1{font-size:22px;font-weight:800;letter-spacing:-.5px;color:#3A2C30;margin:0 0 
 .secH{display:flex;align-items:center;gap:10px;background:linear-gradient(90deg,#FFF0F3,#FFF9FA 80%);border-left:4px solid #D4728A;border-radius:0 8px 8px 0;padding:9px 14px;margin-bottom:12px;break-inside:avoid;break-after:avoid;page-break-after:avoid;}
 .secH .n{background:#D4728A;color:#fff;min-width:24px;height:24px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;}
 .secH .t{font-size:14.5px;font-weight:800;color:#C4557A;}
+.sub2{font-size:12px;font-weight:800;color:#7A5A66;border-bottom:1px dashed #E2C6CF;padding-bottom:3px;margin:12px 0 7px;}
+@page{margin:14mm 12mm 16mm;@bottom-left{content:"${esc(c.name || "").replace(/"/g, "")} · ${bip.setting === "school" || bip.setting === "pbs" ? "행동중재계획서" : "행동중재계획"}";font-size:8pt;color:#9A8A8F;}@bottom-right{content:counter(page) " / " counter(pages);font-size:8pt;color:#9A8A8F;}}
 .item{position:relative;padding:11px 14px 11px 30px;background:#FFFBFC;border:1px solid #F5E4EA;border-radius:9px;font-size:13px;line-height:1.65;margin-bottom:7px;break-inside:avoid;}
 .photos{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px;}
 .photo{width:150px;height:150px;object-fit:cover;border-radius:9px;border:1px solid #F5E4EA;break-inside:avoid;}
@@ -4792,33 +4866,32 @@ ${childInfoRows(c).map(([k, v]) => `<div class="cell" style="min-width:100%;bord
 <div class="sec">
 <div class="secH"><span class="n">1</span><span class="t">행동의 기능 및 가설</span></div>
 <div class="meta"><b>표적행동</b> · ${esc(targetLabel(c.target))}</div>
-<div class="meta">${tiers.map((t) => `<span class="tier">${tierName[t.tier]}</span>${fn(t.func)} — ${esc(FUNC_HYPOTHESIS_SHORT[t.func])}`).join("<br>")}${tierNote ? `<br><span style="color:#9A8A8F">${esc(tierNote)}</span>` : ""}</div>
+<div class="meta">${tiers.map((t) => `<span class="tier">${tierName[t.tier]}</span>${fn(t.func)}${t.tier === "primary" ? "" : " — " + esc(FUNC_HYPOTHESIS_SHORT[t.func])}`).join("<br>")}${tierNote ? `<br><span style="color:#9A8A8F">${esc(tierNote)}</span>` : ""}</div>
 <div class="hyp"><b>주 기능: ${esc(mainFuncLabel(bip, agg))}</b><br>${esc(showHyp)}</div>
-<div class="meta"><b>행동의 의미</b><br>${esc(showMean)}</div>
+${String(showMean || "").trim() ? `<div class="meta"><b>행동의 의미</b><br>${esc(showMean)}</div>` : ""}
 </div>
 
 <div class="sec">
 <div class="secH"><span class="n">2</span><span class="t">선행중재 (예방 전략)</span></div>
-${li(showAnt)}
+${liG(showAnt)}
 ${photoHtml(showPhotos.antecedent)}
 </div>
 
 <div class="sec">
 <div class="secH"><span class="n">3</span><span class="t">대체행동중재 (교수 전략)</span></div>
-${li(showRep)}
+${liG(showRep)}
 ${photoHtml(showPhotos.replacement)}
 </div>
 
 <div class="sec">
 <div class="secH"><span class="n">4</span><span class="t">후속결과중재 (반응 전략)</span></div>
-${li(showCon)}
+${liG(showCon)}
 ${photoHtml(showPhotos.consequence)}
 </div>
 
 <div class="sec">
 <div class="secH"><span class="n">5</span><span class="t">위기 대처 및 안전</span></div>
-<div style="font-weight:700;font-size:13px;margin:4px 0 6px;">위기 상황일 때</div>
-${li(crisisSafetyFor(bip.setting, bip.flags).crisis)}
+${(() => { const cr = crisisSafetyFor(bip.setting, bip.flags).crisis; return `<div style="break-inside:avoid;page-break-inside:avoid;"><div style="font-weight:700;font-size:13px;margin:4px 0 6px;">위기 상황일 때</div>${li(cr.slice(0, 1))}</div>${li(cr.slice(1))}`; })()}
 ${(() => { const sf = crisisSafetyFor(bip.setting, bip.flags).safety; return `<div style="break-inside:avoid;page-break-inside:avoid;"><div style="font-weight:700;font-size:13px;margin:12px 0 6px;">안전 수칙</div>${li(sf.slice(0, 1))}</div>${li(sf.slice(1))}`; })()}
 </div>
 
@@ -4834,19 +4907,20 @@ ${showVisualCardsX.length ? "" : `<div class="foot">© 검단ABA언어행동연�
 
   const buildParentHtml = () => {
     const esc = (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-    const nm = displayName(c.name);
+    const nm = displayName(c.name, !!(bip.flags && bip.flags.teen));
     const pc = parentContent;
     const pPhotoHtml = (arr) => (!arr || !arr.length) ? "" :
       `<div class="pphotos">${arr.map(photoSrc).filter(Boolean).map((u) => `<img class="pphoto" src="${u}" />`).join("")}</div>`;
     const listBlock = (emoji, title, items, accent, bg, photoArr) => `
-<div class="pblock">
-  <div class="ph">${emoji ? `<span class="pe">${emoji}</span>` : ""}<span class="pt" style="color:${accent}">${esc(title)}</span></div>
-  ${items.map((t, i) => `<div class="pitem" style="background:${bg}"><span class="pn" style="color:${accent}">${i + 1}</span><span>${esc(t)}</span></div>`).join("")}
+<div class="pblock" style="break-inside:auto;">
+  ${(() => { const it = (t, i) => `<div class="pitem" style="background:${bg}"><span class="pn" style="color:${accent}">${i + 1}</span><span>${esc(t)}</span></div>`;
+    return `<div style="break-inside:avoid;"><div class="ph">${emoji ? `<span class="pe">${emoji}</span>` : ""}<span class="pt" style="color:${accent}">${esc(title)}</span></div>${items.slice(0, 1).map(it).join("")}</div>` + items.slice(1).map((t, i) => it(t, i + 1)).join(""); })()}
   ${pPhotoHtml(photoArr)}
 </div>`;
     return `<!DOCTYPE html><html><head><meta charset="utf-8"><title>${esc(c.name)}_가정지원안내</title>
 <style>
 *{box-sizing:border-box;-webkit-print-color-adjust:exact !important;print-color-adjust:exact !important;}
+@page{size:A4;}
 @media print{*{-webkit-print-color-adjust:exact !important;print-color-adjust:exact !important;}}
 body{font-family:'맑은 고딕','Malgun Gothic',sans-serif;color:#3A2C30;line-height:1.7;padding:40px;max-width:720px;margin:auto;}
 .topbar{height:6px;background:linear-gradient(90deg,#D4728A,#F5A0B1);border-radius:3px;margin-bottom:18px;}
@@ -4860,18 +4934,23 @@ h1{font-size:21px;font-weight:800;color:#3A2C30;margin:0 0 4px;}
 .ph{display:flex;align-items:center;gap:8px;margin-bottom:10px;}
 .pe{font-size:20px;}
 .pt{font-size:15.5px;font-weight:800;}
-.pdesc{font-size:13.5px;line-height:1.85;border-radius:12px;padding:15px 17px;}
-.pitem{display:flex;gap:11px;font-size:13.5px;line-height:1.75;border-radius:12px;padding:13px 15px;margin-bottom:8px;break-inside:avoid;}
+.pdesc{font-size:14.5px;line-height:1.85;border-radius:12px;padding:15px 17px;}
+.pitem{display:flex;gap:11px;font-size:14.5px;line-height:1.75;border-radius:12px;padding:13px 15px;margin-bottom:8px;break-inside:avoid;}
 .pn{flex-shrink:0;font-weight:800;}
 .pphotos{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;}
 .pphoto{width:150px;height:150px;object-fit:cover;border-radius:10px;border:1px solid #EADFE2;break-inside:avoid;}
 .sec-break{height:0;} /* 2026-12-08 새 쪽으로 넘기지 않음 */
 .foot{margin-top:32px;border-top:2px solid #F5A0B1;padding-top:12px;color:#B5A8AD;font-size:10.5px;text-align:center;}
+.topbox{border:2px solid #E7A3B4;border-radius:12px;padding:13px 16px;background:#FFF6F8;margin:-8px 0 22px;font-size:14px;line-height:1.75;break-inside:avoid;}
+.topbox b{color:#B24E68;}
+.topbox ol{margin:6px 0 0 20px;padding:0;}
+@page{margin:14mm 12mm 16mm;@bottom-left{content:"${esc(c.name || "").replace(/"/g, "")} · 가정 지원 안내";font-size:8pt;color:#9A8A8F;}@bottom-right{content:counter(page) " / " counter(pages);font-size:8pt;color:#9A8A8F;}}
 </style></head><body>
 <div class="topbar"></div>
 <div class="brandrow"><img src="${LOGO_PDF_B64}" alt="로고"/><div class="bs"></div></div>
 <h1>${esc(nm)} 가정 지원 안내</h1>
 <div class="intro">${bip.setting === "school" || bip.setting === "pbs" ? "학교" : "센터"}에서 세운 행동지원 계획 가운데 집에서 함께해 주시면 좋은 내용을 정리했습니다.</div>
+${(() => { const tb = parentTopBox(bip.func, bip.flags, c.target); return `<div class="topbox">${tb.beh ? `<div><b>${esc(nm)}${K(nm, "이", "가")} 보이는 행동</b> · ${esc(tb.beh)}</div>` : ""}<div style="margin-top:${tb.beh ? 8 : 0}px"><b>집에서 이것만은 꼭</b></div><ol>${tb.lines.map((t) => `<li>${esc(t)}</li>`).join("")}</ol></div>`; })()}
 <div class="pblock">
   <div class="ph"><span class="pt" style="color:#D4728A">${esc(nm)}${K(nm, "은", "는")} 왜 이런 행동을 할까요?</span></div>
   <div class="pdesc" style="background:#FFF0F3">${esc(pc.why)}</div>
@@ -4881,8 +4960,8 @@ ${listBlock("", "다른 행동을 가르쳐요", pc.teach, "#5B7BB5", "#EEF3FB",
 ${listBlock("", "이렇게 반응해 주세요", pc.respond, "#C99A4B", "#FFF6EC", parentPhotos.respond)}
 ${listBlock("", "안전을 위해", parentSafetyFor(bip.setting, bip.flags), "#C4557A", "#FFF0F3", null)}
 ${showVisualCards.length ? `<div class="sec-break"></div>
-<div class="pblock"><div class="ph"><span class="pt" style="color:#D4728A">집에서 함께 쓰는 자료</span></div>
-<div style="font-size:12px;color:#9A7A82;margin:-4px 0 12px;">아래 카드를 출력해서 아이와 함께 사용해 보세요.</div>
+<div class="pblock" style="break-inside:auto;"><div class="ph" style="break-after:avoid;"><span class="pt" style="color:#D4728A">집에서 함께 쓰는 자료</span></div>
+<div style="font-size:12px;color:#9A7A82;margin:-4px 0 12px;">${bip.flags && bip.flags.teen ? "아래 카드를 출력해서 아이와 쓰는 방법을 함께 정해 보세요." : "아래 카드를 출력해서 아이와 함께 사용해 보세요."}</div>
 ${cardsWithFootHtml(showVisualCards, esc, "parent")}
 </div>` : ""}
 ${showVisualCards.length ? "" : `<div class="foot">© 검단ABA언어행동연구소 (민다혜). All rights reserved.</div>`}
@@ -5076,7 +5155,7 @@ ${showVisualCards.length ? "" : `<div class="foot">© 검단ABA언어행동연�
         {pEditing && pErr && (
           <div style={{ background: "#FFF0F0", border: "1px solid #F0B0B0", borderRadius: 8, padding: "7px 12px", marginBottom: 8, fontSize: 12, color: "#C04040" }}>{pErr}</div>
         )}
-        <ParentView school={bip.setting === "school"} flags={bip.flags} reviewBase={reviewMode ? parentBipFor(bip.func, bip.setting, bip.secondaryFuncs, bip.flags) : null} content={parentContent} childName={c.name}
+        <ParentView topBox={parentTopBox(bip.func, bip.flags, c.target)} school={bip.setting === "school"} flags={bip.flags} reviewBase={reviewMode ? parentBipFor(bip.func, bip.setting, bip.secondaryFuncs, bip.flags) : null} content={parentContent} childName={c.name}
           visualCards={showVisualCards} draftVisualCards={pDraft?.visualCards} onRemoveCard={removePVisualCard} onAddCard={addPVisualCard} onSlotPhoto={setPCardSlotPhoto}
           editing={pEditing} draft={pDraft} photos={parentPhotos}
           onField={setPField} onItem={setPItem} onAddItem={addPItem} onRemoveItem={removePItem}
@@ -5154,7 +5233,7 @@ ${showVisualCards.length ? "" : `<div class="foot">© 검단ABA언어행동연�
                 </span>
                 <div style={{ fontSize: 13, lineHeight: 1.6 }}>
                   <b style={{ color: PKD }}>{UNIFIED_FUNC_NAME[t.func].split(" (")[0]}</b>
-                  {" — "}{FUNC_HYPOTHESIS_SHORT[t.func]}
+                  {t.tier === "primary" ? null : <>{" — "}{FUNC_HYPOTHESIS_SHORT[t.func]}</>}
                 </div>
               </div>
             ))}
@@ -5169,18 +5248,18 @@ ${showVisualCards.length ? "" : `<div class="foot">© 검단ABA언어행동연�
             : (reviewMode && showHyp !== baseHyp ? <span style={{ background: "#FFF4C2", borderRadius: 4 }}><b style={{ fontSize: 10.5, color: "#8A6D1E", marginRight: 4 }}>[바뀜]</b>{showHyp}</span> : showHyp)}
         </div>
 
-        <div>
+        {(editing || String(showMean || "").trim()) && <div>
           <div style={{ fontSize: 12, fontWeight: 700, color: INK, marginBottom: 5 }}>행동의 의미</div>
           {editing
             ? <EditableText value={draft.meaning} onChange={(v) => setDraftField("meaning", v)} />
             : <div style={{ fontSize: 13, lineHeight: 1.7, color: INK, ...(reviewMode && showMean !== baseMean ? { background: "#FFF4C2", borderRadius: 6, padding: "4px 6px" } : {}) }}>{reviewMode && showMean !== baseMean && <b style={{ fontSize: 10.5, color: "#8A6D1E", marginRight: 4 }}>[바뀜]</b>}{showMean}</div>}
-        </div>
+        </div>}
       </BIPBlock>
 
       <BIPBlock num="2" title="선행중재 (예방 전략)">
         {editing
           ? <EditableList items={draft.antecedent} onChange={(i, v) => setDraftItem("antecedent", i, v)} onAdd={() => addDraftItem("antecedent")} onRemove={(i) => removeDraftItem("antecedent", i)} />
-          : <BulletList items={showAnt} base={reviewMode ? bip.antecedent : null} />}
+          : <BulletList primary={UNIFIED_FUNC_NAME[bip.func] ? UNIFIED_FUNC_NAME[bip.func].split(" (")[0] : ""} items={showAnt} base={reviewMode ? bip.antecedent : null} />}
         {editing
           ? <PhotoEditor photos={draft.photos.antecedent} onAdd={(fl) => addDraftPhotos("antecedent", fl)} onRemove={(i) => removeDraftPhoto("antecedent", i)} />
           : <PhotoStrip photos={showPhotos.antecedent} />}
@@ -5189,7 +5268,7 @@ ${showVisualCards.length ? "" : `<div class="foot">© 검단ABA언어행동연�
       <BIPBlock num="3" title="대체행동중재 (교수 전략)">
         {editing
           ? <EditableList items={draft.replacement} onChange={(i, v) => setDraftItem("replacement", i, v)} onAdd={() => addDraftItem("replacement")} onRemove={(i) => removeDraftItem("replacement", i)} />
-          : <BulletList items={showRep} base={reviewMode ? bip.replacement : null} />}
+          : <BulletList primary={UNIFIED_FUNC_NAME[bip.func] ? UNIFIED_FUNC_NAME[bip.func].split(" (")[0] : ""} items={showRep} base={reviewMode ? bip.replacement : null} />}
         {editing
           ? <PhotoEditor photos={draft.photos.replacement} onAdd={(fl) => addDraftPhotos("replacement", fl)} onRemove={(i) => removeDraftPhoto("replacement", i)} />
           : <PhotoStrip photos={showPhotos.replacement} />}
@@ -5198,7 +5277,7 @@ ${showVisualCards.length ? "" : `<div class="foot">© 검단ABA언어행동연�
       <BIPBlock num="4" title="후속결과중재 (반응 전략)">
         {editing
           ? <EditableList items={draft.consequence} onChange={(i, v) => setDraftItem("consequence", i, v)} onAdd={() => addDraftItem("consequence")} onRemove={(i) => removeDraftItem("consequence", i)} />
-          : <BulletList items={showCon} base={reviewMode ? bip.consequence : null} />}
+          : <BulletList primary={UNIFIED_FUNC_NAME[bip.func] ? UNIFIED_FUNC_NAME[bip.func].split(" (")[0] : ""} items={showCon} base={reviewMode ? bip.consequence : null} />}
         {editing
           ? <PhotoEditor photos={draft.photos.consequence} onAdd={(fl) => addDraftPhotos("consequence", fl)} onRemove={(i) => removeDraftPhoto("consequence", i)} />
           : <PhotoStrip photos={showPhotos.consequence} />}
@@ -6090,7 +6169,7 @@ function cardsWithFootHtml(cards, esc, noteMode) {
 function visualCardToHtml(card, esc, noteMode) {
   const note = noteMode === "parent" ? card.use : noteMode === "expert" ? card.useX : null;
   const raw = noteMode === "parent" ? visualCardToHtmlRaw(card, esc).replace(" (PECS 1단계)", "") : visualCardToHtmlRaw(card, esc); // 부모님용에는 전문용어 빼기
-  return `<div class="vc">${VC_STYLE}${emojifyHtml(raw)}${note ? `<div style="font-size:12px;color:#6B5A5F;line-height:1.6;margin:-4px 4px 10px;padding:6px 10px;background:#FFF8F0;border-radius:8px;break-inside:avoid;">▸ ${esc(note)}</div>` : ""}</div>`;
+  return `<div class="vc" style="break-inside:avoid;page-break-inside:avoid;">${VC_STYLE}${emojifyHtml(raw)}${note ? `<div style="font-size:12px;color:#6B5A5F;line-height:1.6;margin:-4px 4px 10px;padding:6px 10px;background:#FFF8F0;border-radius:8px;break-inside:avoid;">▸ ${esc(note)}</div>` : ""}</div>`;
 }
 function visualCardToHtmlRaw(card, esc) {
   // 헤더 바 있는 프레임 (화면 CardFrame과 통일)
@@ -6520,11 +6599,12 @@ function getVisualCards(func, opts = {}) {
     { label: "영상 보기", emoji: "📱" },
     school ? { label: "칭찬·하이파이브", emoji: "🙌" } : { label: "안아주기·칭찬", emoji: "🤗" },
   ], use: "별을 다 모았거나 정한 만큼 마쳤을 때 이 판에서 하나를 고르게 하시면 됩니다. 문제행동 직후에는 꺼내지 않으시는 편이 좋습니다." };
-  const tokenUse = "바르게 행동할 때마다 별을 하나씩 채워 주시고, 다 모으면 미리 정한 좋아하는 것을 주시면 됩니다.";
+  const tokenUse = "미리 정한 바른 행동(예: 카드로 요청하기, 정한 만큼 하기)을 할 때마다 별을 하나씩 채워 주시고, 다 모으면 미리 정한 좋아하는 것을 주시면 됩니다.";
   const helpCard = { type: "strip", title: "도움 요청 카드 (도와주세요·쉬고 싶어요)", items: [
     { label: "도와주세요", icon: "help" },
     { label: "쉬고 싶어요", icon: "rest" },
-  ], use: "할 일을 시작할 때 아이 앞에 놓아 두시고, '쉬고 싶어요'를 짚으면 잠깐 쉬게 하고 '도와주세요'를 짚으면 바로 도와주시면 됩니다. 이렇게 알리는 것이 자리 잡으면 \"하나만 더 하고 쉬자\"처럼 조금씩 늘려 가시면 됩니다." };
+  ], use: "할 일을 시작할 때 아이 앞에 놓아 두시고, '쉬고 싶어요'를 짚으면 잠깐 쉬게 하고 '도와주세요'를 짚으면 바로 도와주시면 됩니다. 이렇게 알리는 것이 자리 잡으면 \"하나만 더 하고 쉬자\"처럼 조금씩 늘려 가시면 됩니다.",
+    ...(school ? { useX: "'쉬고 싶어요'는 정해 둔 횟수·시간 안에서 받고, 도전적 행동 직후에는 받지 않음. '도와주세요'에는 바로 도움을 줌." } : {}) }; // 휴식 패스를 이 카드로 합침 (2026-12-09)
   const attnCard = { type: "strip", title: "관심 요청 카드", items: [
     { label: "봐 주세요", icon: "look" },
     { label: "같이 해요", icon: "together" },
@@ -6543,8 +6623,8 @@ function getVisualCards(func, opts = {}) {
     { label: "쉼 공간 (조용한 코너)", icon: "corner" },
   ], use: "도구에 익숙해진 뒤 " + (teen ? "감각 도구가 필요하다고 말이나 정해 둔 신호로 알리면" : "아이가 '감각 도구'를 짚으면") + " 바로 건네시면 됩니다."
     + (escOn ? " 할 일을 하던 중이라면 손에 쥐고 쓸 수 있는 도구를 건네시거나, 정한 만큼 마친 뒤에 쓰게 하시면 됩니다." : "")
-    + (pain ? " '쉼 공간'은 아이가 쉬고 싶다고" + (teen ? "(말이나 몸짓으로)" : "(말이나 몸짓, 카드로)") + " 알리거나 아파 보일 때 쓰시고, 아파 보이지 않는데 문제행동 직후에 보내지는 않으시며, 쉬는 동안 혼자 두지 마시고 눈을 떼지 않으시면 됩니다."
-      : " '쉼 공간'은 아이가 쉬고 싶다고" + (teen ? "(말이나 몸짓으로)" : "(말이나 몸짓, 카드로)") + " 알렸을 때만 쓰시고, 문제행동 직후에 보내지는 않으시며, 쉬는 동안 눈을 떼지 않으시면 됩니다."),
+    + (pain ? " '쉼 공간'은 아이가 쉬고 싶다고" + (teen ? "(말이나 몸짓으로)" : "(말이나 몸짓, 카드로)") + " 알리거나 아파 보일 때 쓰시고, 아파 보이지 않는데 문제행동 직후에 보내지 않으시며, 쉬는 동안 혼자 두지 마시고 눈을 떼지 않으시면 됩니다."
+      : " '쉼 공간'은 아이가 쉬고 싶다고" + (teen ? "(말이나 몸짓으로)" : "(말이나 몸짓, 카드로)") + " 알렸을 때만 쓰시고, 문제행동 직후에 보내지 않으시며, 쉬는 동안 눈을 떼지 않으시면 됩니다."),
     useX: pain ? "'쉼 공간'은 쉬고 싶다고 알리거나 통증이 의심될 때 쓰고, 통증이 의심되지 않으면 도전적 행동 직후에는 쓰지 않으며, 쉬는 동안 혼자 두지 않고 시야에서 놓치지 않음."
       : "'쉼 공간'은 쉬고 싶다고" + (teen ? "(말이나 몸짓으로)" : "(말이나 몸짓, 카드로)") + " 알렸을 때만 쓰고, 도전적 행동 직후에는 쓰지 않으며, 쉬는 동안 시야에서 놓치지 않음." };
   const selfReg = { type: "sequence", title: "자기조절 순서", steps: [
@@ -6572,7 +6652,7 @@ function getVisualCards(func, opts = {}) {
     // 회피 기능: 도움·휴식 요청, 먼저-그다음, 남은 양, 순서, 전환 예고, 선택만 기본으로 (원장 승인 2026-11-15)
     escape: [
       helpCard,
-      ...(school ? [{ type: "strip", title: "휴식 패스", items: [{ label: "휴식 패스 (잠깐 쉬기)", icon: "rest" }],
+      ...(false ? [{ type: "strip", title: "휴식 패스", items: [{ label: "휴식 패스 (잠깐 쉬기)", icon: "rest" }],
         use: "학교에서 정해 둔 조건에서만 쓰는 카드라, 집에서는 쓰지 않으셔도 됩니다(집에서는 '쉬고 싶어요' 카드를 쓰시면 됩니다).",
         useX: "'쉬고 싶어요' 카드로 요청하면 쉬게 하되, 정해 둔 횟수·시간 안에서 씀. 도전적 행동 직후에는 받지 않음." }] : []),
       firstThen("할 일을 시작하기 전에 '먼저' 칸에 할 일, '그다음' 칸에 좋아하는 것을 정해 보여 주시고, 할 일을 마치면 약속한 것을 주시면 됩니다."),
@@ -6583,8 +6663,8 @@ function getVisualCards(func, opts = {}) {
       countdown("활동을 바꾸기 전에 숫자를 하나씩 짚으며 알려 주시고, 1이 되면 다음 활동으로 넘어가시면 됩니다."),
       // 2026-12-06 원장 승인: '그만할래요'가 과제를 끝내는 카드가 되지 않게
       { type: "choice", title: "선택판", options: [
-        { label: "더 할래요", icon: "yes" },
-        { label: "조금 쉬고 할래요", icon: "rest" },
+        { label: "더 할래요", emoji: "👍" },
+        { label: "조금 쉬고 할래요", emoji: "😌" }, // 두 칸 그림 크기를 같게 (2026-12-09)
       ], use: "정한 만큼을 마쳤을 때만 보여 주시고, '더 할래요'를 고르면 이어서 하고 '조금 쉬고 할래요'를 고르면 짧게 쉰 뒤 다시 하시면 됩니다. 할 일 중간에 쉬고 싶어 하면 '쉬고 싶어요' 카드를 쓰게 하시면 됩니다.",
         useX: "정해진 분량을 마친 시점에만 제시함. 과제 중 휴식 요청은 '쉬고 싶어요' 카드로 받음." },
     ],
@@ -6593,9 +6673,7 @@ function getVisualCards(func, opts = {}) {
       attnCard,
       { type: "callcard", title: "○○ 오세요 (부르기 카드·빈칸)", use: "아이가 이 카드로 부르면 바로 다가가 반응하시면 됩니다." },
       waitCard,
-      { type: "token", title: "토큰판", count: 5, use: tokenUse },
-      reinforcerMenu,
-    ],
+    ], // 관심 기능에는 물건 강화(메뉴판·토큰판)를 넣지 않음 (2026-12-09)
     // 선호물 획득: 요청·기다리기·전환 예고·차례·강화 (핵심 어휘 소통판은 요청 카드와 겹쳐 뺌, 원장 승인 2026-11-15)
     tangible: [
       wantCard,
@@ -6617,7 +6695,7 @@ function getVisualCards(func, opts = {}) {
     physical: [
       painCard,
       { type: "strip", title: "어디가 아파요? (짚어보기)", items: [
-        { label: "머리", emoji: "🤕" },
+        { label: "머리", emoji: "🧑" },
         { label: "배", emoji: "🤢" },
         { label: "귀", emoji: "👂" },
         { label: "이(치아)", emoji: "🦷" },
@@ -6627,7 +6705,7 @@ function getVisualCards(func, opts = {}) {
       { type: "strip", title: "쉼 공간 (조용한 코너)", items: [
         { label: "쉼 공간", icon: "corner" },
         { label: "쉬고 싶어요", icon: "rest" },
-      ], use: "아이가 '쉬고 싶어요'를 알리거나 아파 보일 때 조용한 곳에서 쉬게 하시고, 아파 보이지 않는데 문제행동 직후에 보내지는 않으시며, 쉬는 동안 혼자 두지 마시고 눈을 떼지 않으시면 됩니다.",
+      ], use: "아이가 '쉬고 싶어요'를 알리거나 아파 보일 때 조용한 곳에서 쉬게 하시고, 아파 보이지 않는데 문제행동 직후에 보내지 않으시며, 쉬는 동안 혼자 두지 마시고 눈을 떼지 않으시면 됩니다.",
         useX: "'쉬고 싶어요'를 알리거나 통증이 의심될 때 쓰고, 통증이 의심되지 않으면 도전적 행동 직후에는 쓰지 않으며, 쉬는 동안 혼자 두지 않고 시야에서 놓치지 않음." },
     ],
   };
@@ -6651,10 +6729,26 @@ function getVisualCards(func, opts = {}) {
       use: "원하는 것을 지금 쓸 수 없을 때 언제부터 쓸 수 있는지 시각을 적어 보여 주시고, 그 시각이 되면 약속대로 주시면 됩니다.",
       useX: "지금 쓸 수 없는 물건(예: 휴대폰)은 반환·사용 시각을 적어 미리 보여 주고, 시각이 되면 약속대로 제공함." });
   }
+  // 본문에 쓰임이 나오는 카드만 남긴다 (원장 결정 2026-12-09). 최소 2장은 남김
+  if (opts.bodyText) {
+    const B = String(opts.bodyText);
+    const KEY = [[/도움 요청/, /도와주세요|쉬고 싶어요|도움|휴식/], [/먼저 ?- ?그다음/, /먼저 ?- ?그다음|'먼저'.{0,12}'그다음'|먼저 이거, 그다음/], [/진행 막대/, /남은|진행/], [/활동 순서판/, /순서판|순서표|일정/],
+      [/곧 바꿔요/, /곧 바꿔|숫자를 하나씩|5-4-3|전환 예고|전이.{0,10}예고|끝내야 하기 전에 예고|끝내야 할 때는 미리 예고/], [/^선택판/, /선택판|더 할래요/], [/관심 요청/, /봐 주세요|관심을 요청|관심 요청|같이 해요/], [/부르기 카드/, /부르/], [/기다리는 중/, /기다리는 중|잠깐만/],
+      [/토큰판/, /토큰|별을|별 /], [/메뉴판|고르기 판/, /메뉴|고르게|하나를 고/], [/^요청 카드/, /주세요|요청/], [/그림으로 부탁해요/, /그림 교환|PECS|그림 카드|사진 카드/],
+      [/지금-다음/, /이따가|지금은 안/], [/누구 차례/, /차례/], [/감각 도구/, /도구/], [/자기조절/, /자기조절|진정|멈추기/], [/아플 때/, /아파|통증|아프/],
+      [/어디가 아파요/, /아픈 곳|어디가 아픈|부위/], [/얼마나 아파요/, /얼마나 아픈|아픈 정도|통증 정도|얼굴 그림/], [/몸 신호/, /몸 신호|배고|목말|피곤/], [/^쉼 공간/, /쉼 공간|쉬는 곳|조용한 곳/], [/사용 시각 약속/, /시각/]];
+    const keep = list.filter((x) => { const k = KEY.find(([t]) => t.test(x.title)); return !k || k[1].test(B); });
+    list = keep.length ? keep : list.slice(0, 1);
+  }
+  // 도움 요청 카드가 있으면 아플 때 카드의 '도와주세요'는 겹치므로 뺀다
+  if (list.some((x) => /^도움 요청 카드/.test(x.title))) list = list.map((x) => /^아플 때 알리는 카드/.test(x.title) ? { ...x, items: x.items.filter((it) => it.label !== "도와주세요") } : x);
+  list = list.map((x) => /^아플 때 알리는 카드/.test(x.title) && x.items.some((it) => it.label === "도와주세요") && !/도와주세요/.test(x.use || "") ? { ...x, use: x.use.replace(/주시면 됩니다\.$/, "주시고, ") + "'도와주세요'를 짚으면 바로 도와주시면 됩니다." } : x);
+  // 카드 설명도 '문제행동' 대신 '이 행동' (2026-12-09)
+  list = list.map((x) => ({ ...x, ...(x.use ? { use: x.use.replace(/문제행동/g, "이 행동") } : {}) }));
   // 부모님용: 학교에서만 쓰는 카드·말은 빼고 쉬운 이름으로 (2026-12-08)
   if (opts.parent) list = list.filter((x) => x.title !== "휴식 패스").map((x) => x.title === reinforcerMenu.title ? { ...x, title: "좋아하는 것 고르기 판" }
     : x.type === "pecs" ? { ...x, title: "그림으로 부탁해요 (그림 카드 교환)" }
-    : x === painCard && school ? { ...x, items: x.items.filter((it) => it.label !== "보건실 가고 싶어요") } : x);
+    : /^아플 때 알리는 카드/.test(x.title) && school ? { ...x, items: x.items.filter((it) => it.label !== "보건실 가고 싶어요") } : x);
   return list;
 }
 
@@ -7347,7 +7441,48 @@ function BIPBlock({ num, title, children, accent }) {
 }
 
 // base(배열)를 주면, 그 안에 없는 문장(AI가 쓰거나 고친 문장)을 노란색으로 표시한다 — 원장 확인용
-function BulletList({ items, base }) {
+// 맨 위 ※·앞쪽 2차 줄은 그대로 두고, 그 뒤의 [2차·○○] 줄은 작은 제목 아래로 모은다
+function groupSecItems(items) {
+  const TAG = /^\[2차·([^\]]+)\]\s*/;
+  // 앞쪽에 먼저 놓인 2차 줄(통증 먼저 확인 등)은 작은 제목을 단 채 맨 위에 둔다
+  const top = [], first = [], main = [], groups = [];
+  let lead = true;
+  (items || []).forEach((t) => {
+    const m = String(t).match(TAG);
+    if (lead && /^※/.test(t) && !first.length) { top.push(t); return; }
+    if (!m) { lead = false; main.push(t); return; }
+    const bucket = lead ? first : groups;
+    let g = bucket.find((x) => x.label === m[1]);
+    if (!g) bucket.push(g = { label: m[1], items: [] });
+    g.items.push({ text: String(t).replace(TAG, ""), orig: t });
+  });
+  return { top, first, main, groups };
+}
+
+function BulletList({ items, base, primary = "" }) {
+  if (!base) {
+    const G = groupSecItems(items);
+    if (G.groups.length || G.first.length) {
+      const row = (t, k) => (
+        <div key={k} style={{ display: "flex", gap: 8, fontSize: 13.5, lineHeight: 1.6 }}>
+          <span style={{ color: PK, flexShrink: 0, fontWeight: 800 }}>·</span><span>{t}</span>
+        </div>
+      );
+      return (
+        <div style={{ display: "grid", gap: 8 }}>
+          {G.top.map((t, i) => row(t, "t" + i))}
+          {[...G.first.map((g) => ({ ...g, k: "f" })), { main: true }, ...G.groups.map((g) => ({ ...g, k: "g" }))].map((g) => g.main ? [
+            ...(G.first.length && primary && G.main.length ? [<div key="ph" style={{ fontSize: 12, fontWeight: 800, color: "#7A5A66", borderBottom: "1px dashed #E2C6CF", paddingBottom: 3, marginTop: 6 }}>1차 기능 · {primary}</div>] : []),
+            ...G.main.map((t, i) => row(t, "m" + i))] : (
+            <div key={g.k + g.label} style={{ display: "grid", gap: 8 }}>
+              <div style={{ fontSize: 12, fontWeight: 800, color: "#7A5A66", borderBottom: "1px dashed #E2C6CF", paddingBottom: 3, marginTop: 6 }}>2차 기능 · {g.label}</div>
+              {g.items.map((x, i) => row(x.text, g.label + i))}
+            </div>
+          ))}
+        </div>
+      );
+    }
+  }
   const baseSet = base ? new Set(base) : null;
   return (
     <div style={{ display: "grid", gap: 8 }}>
@@ -7433,8 +7568,8 @@ function PhotoEditor({ photos, onAdd, onRemove }) {
 }
 
 // 부모님용 쉬운 뷰
-function ParentView({ school = false, flags = null, reviewBase = null, content, childName, visualCards, draftVisualCards, onRemoveCard, onAddCard, onSlotPhoto, editing, draft, photos, onField, onItem, onAddItem, onRemoveItem, onAddPhotos, onRemovePhoto }) {
-  const nm = displayName(childName);
+function ParentView({ topBox = null, school = false, flags = null, reviewBase = null, content, childName, visualCards, draftVisualCards, onRemoveCard, onAddCard, onSlotPhoto, editing, draft, photos, onField, onItem, onAddItem, onRemoveItem, onAddPhotos, onRemovePhoto }) {
+  const nm = displayName(childName, !!(flags && flags.teen));
   const ph = photos || { prevent: [], teach: [], respond: [] };
   const Block = ({ title, desc, items, bg, accent, secKey }) => (
     <div style={{ marginBottom: 16 }}>
@@ -7514,6 +7649,13 @@ function ParentView({ school = false, flags = null, reviewBase = null, content, 
         {/* 소개 문장: 담백하게 (원장 결정 2026-12-08) */}
         {school ? "학교" : "센터"}에서 세운 행동지원 계획 가운데 집에서 함께해 주시면 좋은 내용을 정리했습니다.
       </div>
+      {topBox && (
+        <div style={{ border: "2px solid #E7A3B4", borderRadius: 12, padding: "12px 14px", background: "#FFF6F8", marginBottom: 16, fontSize: 13.5, lineHeight: 1.7 }}>
+          {topBox.beh && <div><b style={{ color: "#B24E68" }}>{nm}{K(nm, "이", "가")} 보이는 행동</b> · {topBox.beh}</div>}
+          <div style={{ marginTop: topBox.beh ? 8 : 0 }}><b style={{ color: "#B24E68" }}>집에서 이것만은 꼭</b></div>
+          <ol style={{ margin: "6px 0 0 20px", padding: 0 }}>{topBox.lines.map((t, i) => <li key={i}>{t}</li>)}</ol>
+        </div>
+      )}
       {/* 칸 묶음은 부품이 아니라 함수로 불러 씀: 글자를 칠 때마다 입력칸이 새로 그려져 닫히던 문제 방지 */}
       {Block({ title: `${nm}${K(nm, "은", "는")} 왜 이런 행동을 할까요?`, desc: content.why, bg: "#FFF0F3", accent: PKD })}
       {Block({ title: "미리 예방해요", items: content.prevent, bg: "#F0F7F1", accent: "#5C9A72", secKey: "prevent" })}
@@ -7587,7 +7729,7 @@ function bipToText(bip, c, agg) {
     ...tierLines,
     "주 기능: " + mainFuncLabel(bip, agg),
     bip.hypothesis,
-    bip._meaning != null ? bip._meaning : FUNC_MEANING(bip.func, c.name, c.target, bip.setting),
+    ...[bip._meaning != null ? bip._meaning : FUNC_MEANING(bip.func, c.name, c.target, bip.setting, !!(bip.flags && bip.flags.teen))].filter((m) => String(m || "").trim()),
     "",
     "2. 선행중재",
     ...bip.antecedent.map((t) => "  - " + t),
